@@ -1,0 +1,1080 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black,
+  pdftitle={Gravitational-Wave Tides Self-Calibrate Cosmic Expansion and Decode Neutron-Star Cores},
+  pdfauthor={Dave Goel}]{hyperref}
+
+\definecolor{identGreen}{RGB}{18,108,56}
+\definecolor{identFill}{RGB}{156,208,176}
+\definecolor{obsRed}{RGB}{178,34,42}
+\definecolor{obsFill}{RGB}{252,235,236}
+\definecolor{openGray}{RGB}{78,84,94}
+\definecolor{openFill}{RGB}{245,247,250}
+\definecolor{navyInk}{RGB}{24,54,104}
+\definecolor{tealInk}{RGB}{18,122,126}
+\definecolor{amberInk}{RGB}{184,104,16}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}{Open Question}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Law}{\mathrm{Law}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\tLam}{\tilde{\Lambda}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title[Gravitational-Wave Tides Self-Calibrate Expansion and Neutron-Star Cores]{Gravitational-Wave Tides Self-Calibrate Cosmic Expansion and Decode Neutron-Star Cores}
+
+\author{Dave Goel}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-0.85em}
+{\small First version: December 14, 2026.\quad This version: December 14, 2026.}
+\vspace{0.55em}
+\end{center}
+
+\begin{abstract}
+Gravitational waves from binary neutron stars encode cosmic expansion $H(z)$ and dense matter $p(\eps)$, yet source masses mix with redshift, Doppler boosts, lensing, detector orientation, and nuclear physics. Under $z\to 0$ coverage, $L e^{-2\log m_{1,\mathrm{det}}}$ cancels Doppler boosts and recovers masses, velocity laws, heavy-tailed lensing ($p>3/2$), and luminosity distance across the angular-diameter turnover, even from one interferometer without inclinations ($C=4/25$). In binary tidal inversion, overlapping triples stay well conditioned ($\kappa\to 2$) while disjoint four-cycles degenerate cubically. In general relativity, the fixed-mass tidal response to a positive central point-mass perturbation obeys $\delta\Lam<0$ ($\Delta>0$) unconditionally across smooth and rapid-conversion Maxwell-interface stars, yielding nonlinear pure-GW uniqueness on anchored smooth branches. Unobserved gaps allow smooth masquerades and fixed-crust shifts $H\mapsto e^{2\delta}H$ at shifted redshifts (broken by $z\to 0$ coverage or a mass/radius anchor), while $(R,\Lam)$ data split one-sided near-edge bumps. We prove minimax rates $\Theta(n^{-1/7})$ for $H_0$ and $\Theta(N^{-s/(2s+4)})$, $\Theta(N^{-(s-1)/(2s+4)})$ for $\eps, c_s^2$.
+\end{abstract}
+
+\section{Introduction and Overview of Results}\label{sec:intro}
+
+Binary neutron-star (BNS) mergers detected by gravitational-wave (GW) observatories link two central frontiers of physics: measuring the cosmic expansion history $H(z)$ without electromagnetic counterparts (``tidal sirens''; \cite{Chatterjee2021,Ghosh2022,Ghosh2025,Koehn2026,Magnall2025,Messenger2012}) and inferring the microscopic equation of state (EoS) $p(\eps)$ of cold dense matter above nuclear saturation density \cite{Abbott2018,Abbott2019,Abbott2020,Finch2025,Hinderer2008,Landry2019,Lindblom1992,Lindblom2018,LindblomIndik2014}. Each detected inspiral encodes redshifted detector-frame component masses $(m_{1,\mathrm{det}}, m_{2,\mathrm{det}})$, mass ratio $q = m_2/m_1 \in (0, 1]$, apparent luminosity distance $L$, and the leading binary tidal deformability parameter $\tLam$---a mass-ratio-weighted linear combination of the dimensionless quadrupole tidal deformabilities $\Lam(m_1)$ and $\Lam(m_2)$.
+
+Because vacuum General Relativity (GR) is scale-free, cosmological redshift $1+z$ is degenerate with source mass $m$ for binary black holes unless features of the source mass distribution are known or stationary across cosmic time \cite{Ezquiaga2022,Farr2019}.
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\pgfmathsetmacro{\colw}{3.38}
+\pgfmathsetmacro{\rowh}{2.12}
+\pgfmathsetmacro{\lblw}{2.24}
+\pgfmathsetmacro{\gap}{0.96}
+
+\node[anchor=west,font=\small\bfseries,text=black] at (0, 4*\rowh + \gap + 1.00) {(a) Prior results};
+
+\foreach \ci/\ctitle in {0/{Local / Anchored},1/{Global \& Transitions},2/{Gaps \& Selection},3/{Statistical Limits}}{
+  \node[font=\footnotesize\bfseries,align=center,text width=\colw cm - 0.16cm]
+    at (\lblw + \ci*\colw + 0.5*\colw, 4*\rowh + \gap + 0.42) {\ctitle};
+}
+
+\foreach \ri/\rtitle in {1/{Cosmology \&\\Catalog\\Calibration},0/{Relativistic\\Neutron-Star\\Structure}}{
+  \node[font=\scriptsize\bfseries,align=right,text width=\lblw cm - 0.10cm]
+    at (0.5*\lblw - 0.04, 2*\rowh + \gap + \ri*\rowh + 0.5*\rowh) {\rtitle};
+}
+
+\foreach \ci/\txt in {
+  0/{\textbf{? OPEN}\\Parametric EoS or\\fixed pop.~\cite{Koehn2026,Messenger2012}},
+  1/{\textbf{? OPEN}\\Modeled inclinations;\\$\tLam\mapsto\Lam$ cond.\ open},
+  2/{\textbf{? OPEN}\\Lensing bias~\cite{Canevarolo2024,Hirata2010};\\crust lock open},
+  3/{\textbf{? OPEN}\\No nonparametric\\minimax $H_0$ rate}
+}{
+  \fill[openFill] (\lblw + \ci*\colw + 0.05, 3*\rowh + \gap + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+  \draw[openGray!80,densely dashed,line width=0.75pt] (\lblw + \ci*\colw + 0.05, 3*\rowh + \gap + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+  \node[align=center,text=openGray!95!black,text width=\colw cm - 0.36cm,font=\fontsize{6.6}{8.0}\selectfont]
+    at (\lblw + \ci*\colw + 0.5*\colw, 3*\rowh + \gap + 0.5*\rowh) {\txt};
+}
+
+\foreach \ci/\txt in {
+  0/{\textbf{? OPEN}\\Constructive ODEs~\cite{Lindblom1992,Lindblom2018};\\GR tidal sign open},
+  1/{\textbf{? OPEN}\\Jump matching~\cite{DamourNagar2009,Postnikov2010};\\no hybrid sign proof},
+  2/{\textbf{? OPEN}\\Numerical twins~\cite{Alford2005,Raithel2023};\\exactness open},
+  3/{\textbf{? OPEN}\\Bayesian GP fits~\cite{Landry2019};\\no EoS minimax rates}
+}{
+  \fill[openFill] (\lblw + \ci*\colw + 0.05, 2*\rowh + \gap + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+  \draw[openGray!80,densely dashed,line width=0.75pt] (\lblw + \ci*\colw + 0.05, 2*\rowh + \gap + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+  \node[align=center,text=openGray!95!black,text width=\colw cm - 0.36cm,font=\fontsize{6.6}{8.0}\selectfont]
+    at (\lblw + \ci*\colw + 0.5*\colw, 2*\rowh + \gap + 0.5*\rowh) {\txt};
+}
+
+\node[anchor=west,font=\small\bfseries,text=black] at (0, 2*\rowh + 0.44) {(b) Resolution established in this paper};
+
+\foreach \ri/\rtitle in {1/{Cosmology \&\\Catalog\\Calibration},0/{Relativistic\\Neutron-Star\\Structure}}{
+  \node[font=\scriptsize\bfseries,align=right,text width=\lblw cm - 0.10cm]
+    at (0.5*\lblw - 0.04, \ri*\rowh + 0.5*\rowh) {\rtitle};
+}
+
+\foreach \ci/\txt in {
+  0/{\textbf{IDENTIFIED (Thm.~\ref{thm:selfcal})}\\$L e^{-2X}$ calibrates\\$g(w), V, D(a)$ ($p>3/2$)},
+  1/{\textbf{RESOLVED (Cor.~\ref{cor:single-det}, Thm.~\ref{thm:binary})}\\$C=4/25$ single det.;\\$\triangle$: $\kappa\to 2$, 4-cyc: $O(h^3)$}
+}{
+  \fill[identFill] (\lblw + \ci*\colw + 0.05, \rowh + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+  \draw[identGreen,line width=0.95pt] (\lblw + \ci*\colw + 0.05, \rowh + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+  \node[align=center,text=identGreen!48!black,text width=\colw cm - 0.36cm,font=\fontsize{6.6}{8.0}\selectfont]
+    at (\lblw + \ci*\colw + 0.5*\colw, \rowh + 0.5*\rowh) {\txt};
+}
+
+\fill[obsFill] (\lblw + 2*\colw + 0.05, \rowh + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+\fill[pattern=north east lines,pattern color=obsRed!50] (\lblw + 2*\colw + 0.05, \rowh + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+\draw[obsRed,line width=0.95pt] (\lblw + 2*\colw + 0.05, \rowh + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+\node[align=center,fill=white,fill opacity=0.86,text opacity=1,inner sep=1.4pt,text=obsRed!82!black,text width=\colw cm - 0.50cm,font=\fontsize{6.6}{8.0}\selectfont]
+  at (\lblw + 2*\colw + 0.5*\colw, \rowh + 0.5*\rowh) {\textbf{AMBIGUITY}\\Prop.~\ref{prop:obstructions}, Thm.~\ref{thm:crust}:\\flux cut; crust $e^{2\delta}H$};
+
+\fill[identFill] (\lblw + 3*\colw + 0.05, \rowh + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+\draw[identGreen,line width=0.95pt] (\lblw + 3*\colw + 0.05, \rowh + 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+\node[align=center,text=identGreen!48!black,text width=\colw cm - 0.36cm,font=\fontsize{6.6}{8.0}\selectfont]
+  at (\lblw + 3*\colw + 0.5*\colw, \rowh + 0.5*\rowh) {\textbf{SHARP RATE (Thm.~\ref{thm:minimax-h0})}\\Unlabeled local $H_0$\\rate $\Theta(n^{-1/7})$};
+
+\foreach \ci/\txt in {
+  0/{\textbf{NO BLIND SPOTS (Thm.~\ref{thm:noblind})}\\$\delta\Lam<0$, $\Delta>0$ on every\\radially stable barotrope},
+  1/{\textbf{EXTENDED (Cor.~\ref{cor:maxwell})}\\$\delta\Lam<0$ across rapid-\\conv.\ Maxwell jumps}
+}{
+  \fill[identFill] (\lblw + \ci*\colw + 0.05, 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+  \draw[identGreen,line width=0.95pt] (\lblw + \ci*\colw + 0.05, 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+  \node[align=center,text=identGreen!48!black,text width=\colw cm - 0.36cm,font=\fontsize{6.6}{8.0}\selectfont]
+    at (\lblw + \ci*\colw + 0.5*\colw, 0.5*\rowh) {\txt};
+}
+
+\fill[obsFill] (\lblw + 2*\colw + 0.05, 0.05) rectangle ++(0.5*\colw - 0.05, \rowh - 0.10);
+\fill[pattern=north east lines,pattern color=obsRed!50] (\lblw + 2*\colw + 0.05, 0.05) rectangle ++(0.5*\colw - 0.05, \rowh - 0.10);
+\fill[identFill] (\lblw + 2.5*\colw, 0.05) rectangle ++(0.5*\colw - 0.05, \rowh - 0.10);
+\draw[obsRed,line width=0.95pt] (\lblw + 2*\colw + 0.05, 0.05) rectangle ++(0.5*\colw - 0.05, \rowh - 0.10);
+\draw[identGreen,line width=0.95pt] (\lblw + 2.5*\colw, 0.05) rectangle ++(0.5*\colw - 0.05, \rowh - 0.10);
+\node[align=center,fill=white,fill opacity=0.88,text opacity=1,inner sep=1.0pt,text=obsRed!82!black,text width=0.5*\colw cm - 0.36cm,font=\fontsize{6.4}{7.8}\selectfont]
+  at (\lblw + 2.25*\colw + 0.025, 0.5*\rowh) {\textbf{TWINS}\\Thm.~\ref{thm:gap}\\gap};
+\node[align=center,text=identGreen!48!black,text width=0.5*\colw cm - 0.32cm,font=\fontsize{6.4}{7.8}\selectfont]
+  at (\lblw + 2.75*\colw - 0.025, 0.5*\rowh) {\textbf{SPLIT}\\Thm.~\ref{thm:split}\\$(R,\Lam)$};
+
+\fill[identFill] (\lblw + 3*\colw + 0.05, 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+\draw[identGreen,line width=0.95pt] (\lblw + 3*\colw + 0.05, 0.05) rectangle ++(\colw - 0.10, \rowh - 0.10);
+\node[align=center,text=identGreen!48!black,text width=\colw cm - 0.36cm,font=\fontsize{6.6}{8.0}\selectfont]
+  at (\lblw + 3*\colw + 0.5*\colw, 0.5*\rowh) {\textbf{SHARP RATES (Thm.~\ref{thm:minimax-eos})}\\$\eps\asymp N^{-s/(2s+4)}$,\\$c_s^2\asymp N^{-(s-1)/(2s+4)}$};
+
+\fill[openFill] (0.40, -0.60) rectangle ++(0.32, 0.22);
+\draw[openGray!80,densely dashed,line width=0.75pt] (0.40, -0.60) rectangle ++(0.32, 0.22);
+\node[anchor=west,font=\scriptsize] at (0.80, -0.49) {Prior open / baseline};
+
+\fill[identFill] (4.55, -0.60) rectangle ++(0.32, 0.22);
+\draw[identGreen,line width=0.95pt] (4.55, -0.60) rectangle ++(0.32, 0.22);
+\node[anchor=west,font=\scriptsize] at (4.95, -0.49) {Proved identifiability, sign, or rate};
+
+\fill[obsFill] (10.35, -0.60) rectangle ++(0.32, 0.22);
+\fill[pattern=north east lines,pattern color=obsRed!50] (10.35, -0.60) rectangle ++(0.32, 0.22);
+\draw[obsRed,line width=0.95pt] (10.35, -0.60) rectangle ++(0.32, 0.22);
+\node[anchor=west,font=\scriptsize] at (10.75, -0.49) {Proved obstruction or masquerade};
+
+\end{tikzpicture}
+\caption{Landscape of coupled gravitational-wave tidal-siren cosmology and relativistic neutron-star inversion across two domains and four structural regimes. (a) Prior results: parametric sirens, constructive ODE stepping without a general-relativistic sign proof, numerical masquerades, and uncharacterized minimax limits. (b) Unified resolution proved in Theorems~\ref{thm:selfcal}--\ref{thm:minimax-eos} and Corollaries~\ref{cor:single-det} and~\ref{cor:maxwell}: nonparametric self-calibration, unconditional pure-GW tidal ellipticity across smooth and Maxwell-interface stars, exact gap masquerades and fixed-crust cosmological scale ambiguity, order-$1$ Volterra multi-messenger splitting, and matching minimax rates.}
+\label{fig:overview}
+\end{figure}
+
+Because the nuclear scale enters $\Lam(m)$, neutron stars break the scale invariance of vacuum General Relativity. Even so, recovering $H(z)$ and $p(\eps)$ without a parametric equation of state, redshift labels, or a stationary mass distribution leaves five questions open.
+
+First, can an unlabeled BNS catalog with unknown $\Lam(m)$, unknown redshifts, an evolving source-mass distribution, an unknown centered stationary Doppler law $V$, and unknown lensing magnification $\mu$ (including heavy strong-lensing tails $\Prob(\mu > M) \propto M^{-2}$) identify both $D(a)$ across the angular-diameter turnover and $\Lam(m)$? Second, does the quadrupole tidal curve $\Lam(M)$ alone, without X-ray radii $R(M)$, ever admit a first-order blind spot in full nonlinear GR? Equivalently, is its Fr\'echet linearization nondegenerate on every regular radially stable relativistic star and across sharp first-order Maxwell phase transitions, upgrading Lindblom~\cite{Lindblom1992,Lindblom2018} and explaining numerical masquerades and doppelg\"angers~\cite{Alford2005,Parmar2026,Raithel2023}?
+
+Third, astrophysical neutron-star populations begin well above the low-density nuclear crust ($M_{\min} \approx 1.0\text{--}1.2\,M_\odot$), leaving an unobserved low-density core interval, and surveys may also miss the lowest redshifts. Does knowing the nuclear crust lock the global cosmological and stellar scale, or can unobserved pressure intervals generate exact infinite-dimensional masquerades and joint scale degeneracies while keeping the crust identically fixed? Fourth, when X-ray radius measurements $R(M)$ (such as NICER observations of PSR~J0030$+$0451, PSR~J0740$+$6620, and PSR~J0437$-$4715 \cite{Choudhury2024,Rutherford2024,Salmi2024}) are combined with gravitational-wave tidal measurements $\Lam(M)$, does the second messenger provably separate single-messenger gap masquerades? Fifth, what are the sharp frequentist minimax convergence rates for recovering $H_0$ from unlabeled local tidal sirens and for recovering $\eps(c_0)$ and the speed of sound $c_s^2(c_0)$ from $N$ calibrated noisy stars?
+
+We answer all five questions below. Figure~\ref{fig:overview} compares earlier results with what is proved here on the same two-domain, four-regime grid. Table~\ref{tab:summary} lists the main theorems and their scope boundaries.
+
+Two letters are reused in disjoint parts of the paper and declared locally: $a$ stands for log-redshift in Sections~\ref{sec:selfcal}--\ref{sec:binary}, \ref{sec:crust}, and~\ref{sec:minimax-h0}, anchor pressure ($a$ or $a_{\mathrm{anc}}$) in Sections~\ref{sec:tov-coords}, \ref{sec:gap}, \ref{sec:split}, \ref{sec:minimax-eos}, and Appendices~\ref{app:tame}--\ref{app:minimax}, and radial acceleration $S(z+q)$ in Sections~\ref{sec:noblind}--\ref{sec:maxwell}. Similarly, $R$ stands for the Doppler-invariant observable $Le^{-2X}$ in Sections~\ref{sec:selfcal}, \ref{sec:minimax-h0}, and~\ref{sec:cal-audit}, and for stellar radius in Sections~\ref{sec:tov}--\ref{sec:gaps}, \ref{sec:minimax-eos}, and~\ref{sec:stellar-suite}--\ref{sec:witnesses}.
+
+\begin{table}[t!]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{2.35cm}
+  >{\raggedright\arraybackslash}p{6.65cm}
+  >{\raggedright\arraybackslash}p{5.55cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Setting and Exact Statement} & \textbf{Sharp Boundary / Obstruction} \\
+\midrule
+\textbf{Theorem~\ref{thm:selfcal} \& Cor.~\ref{cor:single-det}} (\S\ref{sec:selfcal}) &
+Exact Doppler-canceling $R = L e^{-2X}$ calibrates $g(w)$ and $V\mid w$ a.e.\ on $\mathcal{W}_{\mathrm{cal}}$ for lensing tail exponent $p>3/2$ (incl.\ $p=2$); Fourier deconvolution and inverse-flux moments recover $D(a)$ on covered redshifts (incl.\ across the angular-diameter turnover) and conditional lensing $\mu$, extending to one interferometer without inclinations via $C=4/25$ and Schwarz reflection. &
+Requires local coverage near $a=0$, stationary centered $V\mid w$, $\E[\mu\mid a,w]=1$, and single-valued $t\mapsto u$; off-anchor propagation needs common $V$ and open overlapping $(a,w)$ support. \\
+\textbf{Theorem~\ref{thm:binary}} (\S\ref{sec:binary}) &
+Unequal-binary $\tLam\mapsto\Lam(M)$: overlapping triples $x>y>z$ have positive-sum determinant and $\kappa\to 2$ as $q\to 1$ (uniform away from $q=0$); disjoint intervals invert via $4$-cycles using $(d/d\log q)^2\log r < 0$, scaling as $|\log(x_2/x_1)\log(y_2/y_1)|$ on compact $q\subset(0,1)$ and cubically $O(h^3)$ as all four log masses coalesce at scale $h$. &
+Hard flux cutoff creates exact distance non-identification interval $[1/\sqrt{m},\infty)$; coherent $V(a)$ drift absorbs arbitrary admissible $f(a)$ (Proposition~\ref{prop:obstructions}). \\
+\textbf{Theorem~\ref{thm:noblind} \& Cor.~\ref{cor:maxwell}} (\S\ref{sec:tov}) &
+Derivative-free pressure-coordinate Tolman--Oppenheimer--Volkoff (TOV)--Hinderer system $(U,v,Y)$ yields Volterra--Abel order-$3/2$ normal kernel; Liouville transport proves $\mathcal{W}_R\ne 0$; unconditional GR sign theorem proves $\delta\Lam<0$ ($\mathcal{W}_\Lam<0$) and Hinderer denominator $\Delta>0$ on every regular radially stable monotone barotrope ($0<dp/d\rho<\infty$, $\rho'\le 0$, $M_c>0$), yielding nonlinear pure-GW uniqueness on anchored smooth connected positive-slope branches and extending across any finite set of internal Maxwell interfaces under rapid-conversion radial stability. &
+Smooth nonlinear uniqueness covers pressures continuously reached from the anchor; Corollary~\ref{cor:maxwell} excludes slow-conversion stability and central-onset transitions. \\
+\textbf{Theorem~\ref{thm:gap}} (\S\ref{sec:gap}) &
+Hamilton--Nash--Moser smooth tame inverse in moving curve coordinates $(P(x),E(x))$ realizes arbitrary small smooth normal curve bumps inside any unobserved pressure gap (even across smooth folds $M_p=0$ where $\mathcal{W}_{\mathcal{O}}\ne 0$) with observed arcs identically fixed. &
+Smooth local inverse; unknown discontinuous central-onset jumps require separate analysis. \\
+\textbf{Theorem~\ref{thm:crust}} (\S\ref{sec:crust}) &
+\textbf{Crust-Surviving Scale Ambiguity:} With a low-$z$ gap and an unobserved stellar gap above the crust anchor, $(e^{-\delta\chi}M,\Lam)$ and $D_\delta(a+\delta\xi(a))=D(a)$ keep the nuclear crust identically fixed while leaving every leading binary GW summary $(X,q,t,L)$ invariant in law and shifting $H(z)$ by $e^{2\delta}$ at matched populated redshifts. &
+Broken by zero-redshift coverage (Theorem~\ref{thm:selfcal}), an independent populated mass or redshift anchor, or additional observables / parametric cosmology. \\
+\textbf{Theorem~\ref{thm:split}} (\S\ref{sec:split}) &
+Eliminating the $j=3$ radius mode from $\delta\Lam$ isolates the pure-tidal $j=5$ kernel $(c-p)^{3/2}k_5$; composing with $A_R^{-1}$ gives an order-$1$ Volterra integral with strictly nonzero diagonal $\Gamma(5/2)k_5 m$, proving $\Delta\Lam(M_{\min})\ne 0$ for any fixed nonnegative smooth gap radius bump supported near the gap edge at small positive amplitude. &
+Proves second-messenger separation on one-sided gap bumps; global two-messenger gap injectivity remains open (Open Question~\ref{oq:two-messenger}). \\
+\textbf{Theorems~\ref{thm:minimax-h0}--\ref{thm:minimax-eos}} (\S\ref{sec:minimax}) &
+Matching minimax rates in two separate experiments: (A) $\Theta(n^{-1/7})$ for local $H_0$ in unlabeled near-origin tidal-siren regression; (B) $\Theta(N^{-s/(2s+4)})$ for $\eps(c_0)$ and $\Theta(N^{-(s-1)/(2s+4)})$ for $\eps'(c_0), c_s^2(c_0)$ on smooth $C^s$ EoS classes ($s\ge 12$). &
+Two distinct idealized sampling experiments; neither composes into raw-strain detector rates, and fixed-shape $(M-M_{\mathrm{pt}})_+^{3/2}$ jump tests lack uniform parametric guarantees against unknown smooth backgrounds. \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Summary of main theorems and exact scope boundaries.}
+\label{tab:summary}
+\end{table}
+
+\subsection*{Relation to Prior Literature}
+
+On tidal and spectral sirens, Schutz \cite{Schutz1986} proposed using coalescing binaries as cosmological standard sirens, a framework developed further by Holz and Hughes \cite{HolzHughes2005}. Messenger and Read \cite{Messenger2012} showed how known neutron-star tidal deformabilities can supply redshifts directly from BNS waveforms. Later papers \cite{Chatterjee2021,Ezquiaga2022,Ghosh2022,Ghosh2025,Koehn2026,Magnall2025} performed joint inference of cosmology, dense matter, and mass populations using parametric or hierarchical models.
+
+Kinematic Doppler transformations of GW amplitude and frequency follow Cusin et al.\ \cite[Eqs.~4.3, 4.9, and~4.10]{Cusin2024}. Weak-lensing scatter and selection biases in standard sirens were analyzed by Hirata, Holz, and Cutler \cite{Hirata2010} and Canevarolo and Chisari \cite{Canevarolo2024}. Earlier work does not prove nonparametric Doppler-invariant self-calibration under heavy lensing tails, separate triangle from four-cycle tidal conditioning, exhibit the fixed-crust scale ambiguity, or obtain the $\Theta(n^{-1/7})$ local-$H_0$ minimax rate.
+
+For relativistic stellar structure, Lindblom \cite{Lindblom1992} gave a constructive enthalpy-based inversion from $M(R)$ to $p(\eps)$ (the radius half of Theorem~\ref{thm:noblind}(3)). He extended that method with Indik \cite{LindblomIndik2014}, adapted it to binary tidal curves \cite{Lindblom2018}, and treated smooth causal phase transitions \cite{Lindblom2025}.
+
+Hinderer \cite[erratum Eq.~23]{Hinderer2008} and Hinderer et al.\ \cite{Hinderer2010} derived the quadrupole Love-number ODE and exterior matching formula. Damour and Nagar \cite{DamourNagar2009} and Postnikov, Prakash, and Lattimer \cite{Postnikov2010} obtained the density-jump matching term in $y(r)$ (clarified by Tak\'atsy and Kov\'acs \cite{Takatsy2020}), and Chan, Chan, and Leung \cite{Chan2016} studied weak-field self-bound expansions.
+
+Relativistic radial stability and turning-point criteria originate with Chandrasekhar \cite{Chandrasekhar1964a,Chandrasekhar1964b} and Harrison, Thorne, Wakano, and Wheeler \cite{Harrison1965}. We use the Sturm--Liouville formulation of Kokkotas and Ruoff \cite[Eqs.~14--17]{Kokkotas2001} and the rapid-conversion junction conditions of Pereira, Flores, and Lugones \cite[\S 5.2, Eq.~32]{Pereira2018}. Hu, Gao, and Shao \cite{Hu2026} recently computed pressure-localized linear sensitivity kernels for I--C--Love relations. None of those works proves the unconditional GR sign of the fixed-mass tidal response (smooth or across rapid-conversion Maxwell jumps), unconditional positivity of Hinderer's denominator from Riccati barriers, smooth-gap realization via Nash--Moser, order-$1$ Volterra multi-messenger splitting, or frequentist minimax rates for $\eps(p)$ and $c_s^2(p)$.
+
+Hybrid-star masquerades go back to Alford et al.\ \cite{Alford2005}. Numerical tidal doppelg\"angers ($\Delta\Lam \lesssim 30$) were studied by Raithel and Most \cite{Raithel2023}, and Bayesian crust doppelg\"angers by Parmar \cite{Parmar2026}. Nonparametric Gaussian-process (GP) EoS inference was developed by Landry, Essick, and collaborators \cite{Essick2020,Finch2025,Landry2019}.
+
+On the statistical and detector-geometry side, Goldenshluger \cite{Goldenshluger1999}, Cavalier \cite{Cavalier2008}, and Della Valle and Pouchol \cite{DellaValle2024} analyzed minimax deconvolution and Hilbert-scale regularization for linear Abel operators, which Theorem~\ref{thm:minimax-eos} extends to the nonlinear TOV--Hinderer map. Schutz \cite{Schutz2011} computed single-interferometer antenna patterns.
+
+Theorems~\ref{thm:gap}--\ref{thm:minimax-eos} and Corollaries~\ref{cor:single-det} and~\ref{cor:maxwell} turn numerical near-degeneracies into exact infinite-dimensional equivalence classes and show that the scale ambiguity persists with a fixed crust. They also prove second-messenger splitting on one-sided gap bumps, sharp minimax rates for nonlinear TOV--Hinderer inversion, and single-detector unknown-inclination identification with Schwarz-reflection lensing deconvolution.
+
+\section{Exact Doppler-Invariant Tidal-Siren Self-Calibration and Global Deconvolution}\label{sec:selfcal}
+
+\subsection{Observation Model and Exact Doppler Cancellation}
+
+Fix mass and distance units, and denote the speed of light by $c_{\mathrm{light}}$. For a binary neutron star with ordered source-frame masses $m_1 \ge m_2 > 0$, write $u = \log m_1$, mass ratio $q = m_2/m_1 \in (0, 1]$, and log-redshift $a = \log(1+z) > 0$. Let $D(a)$ denote the strictly increasing background luminosity distance with $D(0) = 0$ and $D'(0) = c_{\mathrm{light}}/H_0 > 0$, and let $J(a) = D(a)e^{-2a}$ denote the angular-diameter distance (which need not be monotone and typically turns over near $z \approx 1.6$). Denote by $V$ the source-frame log Doppler factor and $\mu > 0$ the gravitational-lensing magnification.
+
+With inclination and orientation absorbed into the apparent luminosity distance $L$ and no uncorrected observer motion, the leading binary summaries follow \cite[Eqs.~4.3, 4.9, and~4.10]{Cusin2024} and \cite{Lindblom2018}:
+\begin{align}
+t &= \tLam = A(q)\,\Lam(e^u) + B(q)\,\Lam(q e^u), \qquad w = (q, t), \\
+A(q) &= \frac{16}{13}\frac{1 + 12q}{(1+q)^5}, \qquad B(q) = \frac{16}{13}\frac{(q + 12)q^4}{(1+q)^5}, \\
+X &= \log m_{1,\mathrm{det}} = u + a + V, \qquad L = \frac{D(a)\,e^{2V}}{\sqrt{\mu}}.
+\end{align}
+
+Define the combination
+\begin{equation}\label{eq:doppler-inv}
+R := L\,e^{-2X} = e^{-2u}\,\frac{J(a)}{\sqrt{\mu}}.
+\end{equation}
+This cancels the source Doppler factor $V$ identically for arbitrary speeds in this model. Line-of-sight general-relativistic effects beyond this factorization require separate treatment, and multiple strong-lensing images must be counted consistently with the population over which $\E[\mu] = 1$ holds.
+
+Throughout Section~\ref{sec:selfcal} we assume that the tidal map $(q, u) \mapsto (q, t)$ is invertible on the populated branch, so $u = g(w)$ is uniquely determined by $w = (q, t)$ (a strictly decreasing $\Lam$ suffices; overlapping multi-branch twin-star folds require separate treatment). An arbitrary evolving population may populate different open mass regions at different $a$.
+
+\subsection{Local Self-Calibration Under Unbounded Lensing Tails and Global Deconvolution}
+
+\begin{theorem}[Local self-calibration and global deconvolution]\label{thm:selfcal}
+Consider the unselected population law of $(X, R, w)$ (or a known positive selection law corrected back to it) on $0 < a \le a_{\max} < \infty$. Assume $D$ is continuous with $D(0) = 0$ and $D'(0) > 0$. Conditional on $w$, suppose $V$ is independent of $(a, \mu)$, integrable, and satisfies $\E[V \mid w] = 0$, while $\E[\mu \mid a, w] = 1$. Assume that for almost every $w$ on a calibration set $\mathcal{W}_{\mathrm{cal}}$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item (Local volume coverage) $\Prob(0 < a < h \mid w) \ge c(w) h^3$ for small $h > 0$, with $\Prob(\mu \ge 1/2 \mid a, w) \ge c_0(w) > 0$ near $a = 0$.
+\item (Magnification tail control) For every $\delta > 0$, $\Prob(\mu > M \mid a, w) \le C(\delta, w) M^{-p}$ uniformly on $a \ge \delta$, for some $p > 3/2$.
+\end{enumerate}
+Then the following hold:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item For almost every $w \in \mathcal{W}_{\mathrm{cal}}$, as $h \downarrow 0$,
+\[
+\Law(X \mid R < h, w) \longrightarrow \Law(g(w) + V \mid w), \qquad \E[X \mid R < h, w] \longrightarrow g(w).
+\]
+\item For almost every $w \in \mathcal{W}_{\mathrm{cal}}$, set $U = g(w) + a$. The characteristic identity
+\[
+\E\!\big[b(R)\,e^{isX} \mid w\big] = \varphi_V(s \mid w)\,\E\!\big[b(R)\,e^{isU} \mid w\big]
+\]
+over all bounded measurable $b(R)$ uniquely determines the joint conditional law of $(U, R) \mid w$, even if $\varphi_V(s \mid w)$ vanishes on intervals outside a neighborhood of $0$. On the covered redshift range of locally calibrated $w$ (and its closure by continuity, including across the angular-diameter turnover wherever populated), this recovers
+\[
+D(a) = \frac{e^{2U}}{\sqrt{\E[R^{-2} \mid U, w]}}, \qquad a = U - g(w),
+\]
+together with the almost-everywhere conditional lensing law $\Law(\mu \mid a, w)$.
+\item Suppose the distribution of $V$ does not depend on $w$. Then local calibration on a single positive-probability anchor set suffices to deconvolve $\Law(U, R \mid w)$ globally before $g(w)$ is known. This gives the observable surface $d(U, w) = e^{2U}/\sqrt{\E[R^{-2} \mid U, w]} = D(U - g(w))$. Any two representations satisfy $D_2^{-1}(D_1(a)) - a = g_1(w) - g_2(w)$ almost everywhere on populated pairs $(a, w)$. For continuous $(D, g)$ supported on a union of overlapping open rectangles of positive density, this difference is constant on every connected component of the populated bipartite $(a, w)$ incidence graph. Any component touching $a = 0$ fixes its shift uniquely via $D_1(0) = D_2(0) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), restrict to $0 < a < c_1 h$ with $\mu \ge 1/2$. Since $J(a) = D'(0)a(1+o(1))$ is continuous, we have $R = e^{-2g(w)}J(a)/\sqrt{\mu} < h$, which implies $\Prob(R < h \mid w) \ge c'(w)h^3$.
+
+On $a \ge \delta > 0$, $J(a)$ is bounded below by $J_{\min}(\delta) > 0$. The event $R < h$ therefore forces $\mu > e^{-4g(w)}J_{\min}(\delta)^2 h^{-2}$, which has probability $O(h^{2p}) = o(h^3)$ because $p > 3/2$ (note that the strong-lensing tail $p = 2$ satisfies $p > 3/2$). Hence $a \to 0$ in probability conditional on $\{R < h, w\}$. Independence of $V$ from $(a, \mu)$ given $w$ yields $\Law(X \mid R < h, w) \to \Law(g(w) + V \mid w)$, and boundedness $0 < a \le a_{\max}$ gives $\E[X \mid R < h, w] \to g(w)$.
+
+For (b), integrability and $\E[V \mid w] = 0$ give $\varphi_V(0 \mid w) = 1$, so $\varphi_V(s \mid w) \ne 0$ on some open interval $|s| < \eta$. Dividing there determines $\E[b(R)e^{isU} \mid w]$ on $|s| < \eta$. Since $U \in [g(w), g(w) + a_{\max}]$ has compact support, $s \mapsto \E[b(R)e^{isU} \mid w]$ is entire on $\C$ and is therefore fixed on all of $\R$ by analytic continuation, even if $\varphi_V$ vanishes away from $0$.
+
+Fourier uniqueness over a countable determining class of bounded functions $b$ yields $\Law(U, R \mid w)$ (reducing to $b = 1$ and $b(R) = R^{-2}$ when $R^{-2}$ is integrable). Because $R^{-2} = e^{4u}J(a)^{-2}\mu = e^{4U}D(a)^{-2}\mu$ and $\E[\mu \mid U, w] = 1$, we recover $D(a) = e^{2U}/\sqrt{\E[R^{-2} \mid U, w]}$ without inverting the non-monotone angular-diameter distance $J(a)$. Then $\mu = e^{-4U}D(a)^2 R^{-2}$ fixes $\Law(\mu \mid a, w)$. Part (c) follows from substituting $D_1(a) = d(g_1(w)+a, w) = D_2(a + g_1(w) - g_2(w))$ on overlapping open $(a, w)$ rectangles.
+\end{proof}
+
+\begin{remark}[Doppler centering, flat FLRW, and additive noise]
+For an isotropic fixed source speed $\beta = v/c_{\mathrm{light}}$, the log Doppler factor $v$ lies on $[-\mathrm{artanh}\,\beta, +\mathrm{artanh}\,\beta]$ with pre-selection density proportional to $e^v$, since $e^v$ is uniform on the Doppler interval. Reweighting events by $e^{-X}$ at fixed $w$ centers $V$ while keeping conditional independence and lensing intact (no second tilt should be applied if time-dilation or selection weighting already centered $V$).
+
+In spatially flat Friedmann--Lema\^itre--Robertson--Walker (FLRW) cosmology with standard GW propagation, differentiating gives $H(z) = c_{\mathrm{light}} / \frac{d}{dz}[D_L(z)/(1+z)]$ and $H_0 = c_{\mathrm{light}}/D'(0)$. Unknown spatial curvature or modified GW propagation requires extra observables away from $z = 0$. If a known injective map of $(X, R, w)$ is followed by independent full-rank additive Gaussian noise, keeping any nonempty open detection region still identifies the latent population law in principle (by real analyticity of Gaussian convolutions, normalization, and injectivity of Gaussian deconvolution), though finite-sample ill-conditioning can be severe.
+\end{remark}
+
+\subsection{Unknown Inclinations and Single-Interferometer Population Identification}
+
+\begin{corollary}[Single-detector population identification without individual inclinations]\label{cor:single-det}
+In the setting of Theorem~\ref{thm:selfcal}, suppose a single interferometer measures only the orientation-entangled effective distance $L_{\mathrm{eff}} = L/\omega$, where the random antenna projection $0 < \omega \le 1$ has a known population law independent of $(a, w, V, \mu)$ with $C := \E[\omega^2] > 0$ (for an isotropic right-angle interferometer with uniform polarization and uniform $\cos\iota$, $C = 4/25$; cf.\ \cite{Hutsi2021}). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Setting $R_{\mathrm{eff}} := L_{\mathrm{eff}} e^{-2X}$ and absorbing $\omega^2/C$ into the effective magnification $\nu = \mu\omega^2/C$ preserves $\E[\nu \mid a, w] = 1$, the local positive-probability lower bound ($\nu \ge \omega_0^2/(2C)$ on $\{\mu \ge 1/2, \omega \ge \omega_0\}$ for any $\omega_0 > 0$ with $\Prob(\omega \ge \omega_0) > 0$), and the distant upper-tail exponent $p > 3/2$ (since $\omega^2 \le 1$). Consequently, Theorem~\ref{thm:selfcal} recovers $g(w)$, $\Law(V \mid w)$, and $D(a) = e^{2U}\sqrt{C / \E[R_{\mathrm{eff}}^{-2} \mid U, w]}$ without individual inclination or sky-location measurements.
+\item Because $2\log\omega \le 0$, the characteristic function of $2\log\omega$ extends boundedly and holomorphically to the lower half-plane and therefore has a dense nonzero set on $\R$ by Schwarz reflection; hence log-deconvolution uniquely recovers the original conditional lensing law $\Law(\mu \mid a, w)$ without compact-support or moment assumptions on $\log\mu$.
+\item In an ideal leading-amplitude, nonspinning, quasicircular TaylorF2 inspiral model \cite{Buonanno2009,Kawaguchi2018} sampled at $d + 2$ generic frequencies in a common inspiral band (removing all $2\pi$ integer phase aliases for a $d$-coefficient analytic phase), a single interferometer with independent nonsingular additive Gaussian noise before open-set selection identifies the population law of $(X, R_{\mathrm{eff}}, w)$ exactly (Appendix~\ref{app:single-det}).
+\end{enumerate}
+\end{corollary}
+
+\section{Unequal-Binary Tidal Inversion and Exact Cosmological Obstructions}\label{sec:binary}
+
+\subsection{Triangle Versus Four-Cycle Conditioning for \texorpdfstring{$\tLam \mapsto \Lam(M)$}{Lambda-tilde to Lambda(M)}}
+
+Once source masses are calibrated on observed pairs $(m_1, m_2)$, inverting $\tLam = A(q)\Lam(m_1) + B(q)\Lam(m_2)$ for the single-star curve $\Lam(m)$ exhibits a sharp graph-theoretic and conditioning dichotomy.
+
+\begin{theorem}[Triangle vs.\ four-cycle conditioning]\label{thm:binary}
+\leavevmode
+\begin{enumerate}[label=\emph{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textbf{Overlapping unequal-mass triples (uniform conditioning $\kappa \to 2$):} On three distinct masses $x > y > z$ with all three unequal pairs $(x,y)$, $(x,z)$, and $(y,z)$ observed, the $3\times 3$ linear system for $(\Lam(x), \Lam(y), \Lam(z))$ has strictly positive weights $A, B > 0$ and determinant
+\[
+\det M_{\triangle}(x,y,z) = -\Big(A_{xy} B_{xz} A_{yz} + B_{xy} A_{xz} B_{yz}\Big) < 0,
+\]
+because propagation around an odd cycle reverses sign, making the two products add constructively. On any mass-ratio range bounded away from $q = 0$, $M_{\triangle}$ stays uniformly well-conditioned; as $x, y, z$ approach a common mass ($q \to 1$, where $A, B \to 1/2$), the matrix limits to half the unsigned triangle incidence matrix with singular values $(1, 1/2, 1/2)$ and $2$-norm condition number $\kappa(M_{\triangle}) \to 2$.
+\item \textbf{Disjoint mass rectangles and four-cycles (uniqueness with cubic degeneration near $q = 1$):} On any open two-dimensional source-mass rectangle $I_1 \times I_2$ ($x > y$ for $x \in I_1, y \in I_2$), four edges ($x_1 > x_2 > y_1 > y_2$) identify $\Lam$ at the four endpoint masses and propagate along any spanning tree across both intervals. Any nonzero difference $h = \Lam_1 - \Lam_2$ satisfies $h(x) = -r(y/x)h(y)$ with $r(q) = B(q)/A(q) = q^4(q+12)/(1+12q)$, whose second log-derivative is strictly negative:
+\[
+\frac{d^2}{d(\log q)^2}\log r(q) = 12q\left[\frac{1}{(q+12)^2} - \frac{1}{(1+12q)^2}\right] < 0 \qquad \forall q \in (0, 1).
+\]
+Thus every nondegenerate $2\times 2$ grid has a nonzero alternating log-ratio, uniquely solving $\Lam$ on the $4$-cycle and propagating along any spanning tree within the seeded connected component of the observation graph. Writing $x_i = e^{\xi_i}, y_j = e^{\eta_j}$, the $4$-cycle determinant magnitude equals $(\prod A_{ij}) |r_{11}r_{22} - r_{12}r_{21}|$, while three singular values stay bounded below by spanning-tree minors. On a compact subset of $q \in (0, 1)$, the smallest singular value is comparable to the log-area $|\log(x_2/x_1)\log(y_2/y_1)|$. Near $q = 1$, however, $\big|\frac{d^2}{d(\log q)^2}\log r(q)\big| \sim \frac{264}{2197}|\log q|$ vanishes linearly in $|\log q|$; hence when all four log masses coalesce on scale $h$ with log spacings $\asymp h$, the determinant and smallest singular value degenerate cubically as $O(h^3)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact Flux-Cutoff, Velocity-Evolution, and Homogeneous Scale Obstructions}
+
+\begin{proposition}[Exact obstructions in tidal-siren cosmology]\label{prop:obstructions}
+\leavevmode
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item (Hard flux-cutoff non-identification; cf.\ \cite{Canevarolo2024}) Fix $(a, w)$ with $V = 0$ and set $F = L^{-2}$. Suppose selection retains only events with $F > b > 0$ whose normalized conditional distribution has mean $m > b$. Then for every $d \in (0, m]$ there exists a valid positive magnification law with $\E[\mu \mid a, w] = 1$ and a rescaled event rate that match the detected intensity identically at true distance $D = d^{-1/2}$. Explicitly, for $d < m$ pick any $0 < f < \min(d, b)$ and assign visible probability $p = (d-f)/(m-f)$ above $b$ and $1-p$ at $f$ (or take $p = 1$ for $d = m$). A hard flux cutoff with unrestricted positive magnification therefore leaves the entire conditional distance interval $[1/\sqrt{m}, \infty)$ unidentifiable, even if latent redshifts were known.
+\item (Coherent velocity evolution) Let $f$ be a smooth diffeomorphism with $f(0) = 0$ and $f'(a) > 0$ that keeps the transformed distance $D_{\mathrm{new}}(f(a)) = D(a)e^{2(f(a)-a)}$ admissible. In flat FLRW this requires $D'(a) + (f'(a) - 2)D(a) > 0$, which ensures a strictly positive comoving-distance derivative $\frac{d}{db}[e^{-b}D_{\mathrm{new}}(b)] > 0$ and implies $D_{\mathrm{new}}' > 0$; it holds automatically for all $C^1$-small perturbations $f$ on a compact interval around a strictly expanding reference with slack. Then the coherent redshift-dependent drift $V' = V + a - f(a)$ absorbs $f$ identically. This violates centering and gives infinite-dimensional non-identification whenever velocity drift is unrestricted.
+\item (Homogeneous GR scale symmetry) Across a low-redshift gap $a \ge a_{\min} > 0$, setting $a' = a + \delta$, $u' = u - \delta$, $\Lam'(m) = \Lam(e^\delta m)$, and $D_{\mathrm{new}}(a') = D(a)$ leaves $(X, L, q, t)$ unchanged. In geometrized units ($k = e^{-\delta}$) this corresponds to the causal TOV--Hinderer rescaling $p_{\mathrm{new}}(\eps) = k^{-2}p(k^2\eps)$. In Section~\ref{sec:crust} we prove the stronger statement that this scale ambiguity persists even when the low-density nuclear crust is fixed identically.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Control when intrinsic redshifts are resolved]
+When $V = 0$ and $\mu = 1$, the conditional tidal response $T(x, D, q) = f_q(x - a(D))$ obeys $-T_D/T_x = da/dD$ wherever $T_x \ne 0$. Even if $f_q$ is only continuous, non-monotone, and single-valued without flat intervals, one can register the shift locally on open patches. The same argument handles extremal nonflat envelopes of finitely many fully represented branches, though not unresolved stochastic twin mixtures.
+\end{remark}
+
+\section{Derivative-Free TOV--Hinderer Operator and the Unconditional General-Relativistic No-Blind-Spot Theorem}\label{sec:tov}
+
+\subsection{Derivative-Free Pressure Coordinates and Exact First Variation}\label{sec:tov-coords}
+
+We work in geometrized units ($G = c = 1$). Anchor at a positive pressure $a$ well inside a regular interval of central pressures $c \in [a, b]$ with known EoS $\eps(p)$ through $p = a$ and strict smooth margins $\eps + p > 0$, $1 < \eps'(p) < \infty$ on the varied part. Integrating through a collar down to a fixed lower pressure $p_* < a$ maps the state at $p_*$ through the fixed outer layers smoothly to $(M, R, \Lam)$ (a known fixed crust jump below $p_*$ enters smoothly through the standard jump condition; smooth interior matter is assumed on the varied interval until Corollary~\ref{cor:maxwell}).
+
+For central pressure $c$, introduce the pressure depth $t = c - p$ and scaled variables
+\[
+u = r^2, \quad U = \frac{u}{t}, \quad v = \frac{m}{4\pi r^3}, \quad C = v + p, \quad H = \eps + p, \quad D = 1 - 8\pi u v, \quad Y = y - \frac{\eps}{C},
+\]
+where $y = r H_0'/H_0$ is Hinderer's \cite{Hinderer2008} interior quadrupole logarithmic derivative. Define
+\[
+G = \frac{D}{2\pi H C}, \qquad F = \frac{1 - 4\pi u(\eps - p)}{D}, \qquad u Q_0 = \frac{4\pi u(5\eps + 9p) - 6}{D} - 4\!\left(\frac{4\pi u C}{D}\right)^2.
+\]
+
+With dot denoting $\partial/\partial t$ at fixed $c$, the TOV--Hinderer equations take the derivative-free regular-singular form
+\begin{equation}\label{eq:dfree-tov}
+t \dot{U} = G - U, \qquad t \dot{v} = \frac{(\eps - 3v)G}{2U}, \qquad t \dot{Y} = -\frac{(y^2 + yF + uQ_0)G}{2U} + \frac{\eps}{C^2}(t\dot{v} - t).
+\end{equation}
+The omitted term $4\pi u H \eps'/D$ in Hinderer's $r^2 Q$ contributes $-\eps'/C$ to $\dot{y}$. This cancels the derivative term from $(\eps/C)^{\boldsymbol{\cdot}}$ identically and matches the discontinuous density-jump formula of Damour and Nagar \cite{DamourNagar2009}, Postnikov, Prakash, and Lattimer \cite{Postnikov2010}, and \cite[Eq.~11]{Takatsy2020}.
+
+At $t = 0$, we have $v_0 = \eps(c)/3$, $C_0 = v_0 + c$, $H_c = \eps(c) + c$, $U_0 = 1/(2\pi H_c C_0)$, and $Y_0 = 2 - \eps(c)/C_0$. Writing $t\dot{Z} = f(t, c, Z, \eps(c-t))$ for $Z = (U, v, Y)$, the center Jacobian and left eigenrows are
+\[
+J_0 = \begin{pmatrix} -1 & -U_0/C_0 & 0 \\ 0 & -3/2 & 0 \\ 0 & \eps_0/C_0^2 & -5/2 \end{pmatrix}, \qquad \ell_3 = (0, 1, 0), \qquad \ell_5 = \Big(0, -\frac{\eps_0}{C_0^2}, 1\Big),
+\]
+with nonzero EoS forcing projections $\ell_3 f_\eps(0) = \frac{1}{2}$ and $\ell_5 f_\eps(0) = -\frac{5}{2C_0}$.
+
+As shown in Appendix~\ref{app:tame}, the homogeneous variational equation has three smooth normalized columns $t^{-j/2} d_j(t, c)$ ($j = 2, 3, 5$). At $t = 0$, $d_2(0) = (U_0, 0, 0)$ comes from differentiating the regular solution in $c$ at fixed physical $p$ in $(u, v, Y)$ and dividing the $u$-variation by the reference $t$. The column $d_3(0) = (2U_0/C_0, 1, \eps_0/C_0^2)$ corresponds to central point-mass amplitude $\delta m(0^+) = 4\pi U_0^{3/2}$ at fixed radius without an independent singular tide, and $d_5(0) = (0, 0, 1)$ is the pure singular tide.
+
+Let $B_j(c) \in \R^3$ be the outgoing images of these columns in $(M, R, \Lam)$ through the fixed envelope, and put $b_j = L_j f_\eps$ where $L_j$ are the rows of $[d_2, d_3, d_5]^{-1}$. Variation of constants gives the fixed-$c$ Fr\'echet derivative
+\begin{equation}\label{eq:frechet}
+\delta(M, R, \Lam)(c) = \sum_{j \in \{2,3,5\}} B_j(c) \int_a^c (c - p)^{j/2 - 1} b_j(c - p, c)\,\eta(p)\,dp.
+\end{equation}
+
+Projecting $(M, \mathcal{O})$ ($\mathcal{O} \in \{R, \Lam\}$) onto the unnormalized normal $N_{\mathcal{O}} = (-\mathcal{O}', M')$ annihilates $B_2$ identically. That leaves a Volterra--Abel order-$3/2$ integral operator with kernel $(c-p)^{1/2} k_{\mathcal{O}}(c, p)$ and leading diagonal $\frac{1}{2}\mathcal{W}_{\mathcal{O}}(c)$, where $\mathcal{W}_{\mathcal{O}}(c) := N_{\mathcal{O}}(c)\cdot(B_3^M(c), B_3^{\mathcal{O}}(c))$. Dividing by $M'(c)$ when $M'(c) \ne 0$ gives the fixed-mass response.
+
+\subsection{Unconditional General-Relativistic No-Blind-Spot Theorem}\label{sec:noblind}
+
+For $R(M)$, writing $p' = -(\eps+p)g$ with $g = (m+4\pi r^3 p)/(r(r-2m))$ yields the exact Liouville identity $(\log |W/(\eps+p)|)' = -(\eps+p)g_p$ ($g_p = 4\pi r^2/(r-2m)$), canceling $\eps'(p)$ identically and proving $\mathcal{W}_R(c) \ne 0$ on every regular stellar sequence without $0/0$ surface division. We now prove the far deeper unconditional sign theorem for pure gravitational-wave $\Lam(M)$ in full nonlinear General Relativity---simultaneously proving unconditional positivity of Hinderer's exterior matching denominator without any auxiliary chart assumption.
+
+\begin{theorem}[General-relativistic tidal sign and no-blind-spot theorem]\label{thm:noblind}
+Consider a regular positive-slope star ($M_c > 0$) on the smooth branch of Section~\ref{sec:tov-coords}, and write $\rho \equiv \eps$ for the energy density. Assume an isotropic perfect fluid with positive interior pressure, nonincreasing energy density ($\rho'(r) \le 0$), monotone barotrope $0 < dp/d\rho < \infty$, positive lapse, and no horizon, with zero or positive surface density. (Causality $dp/d\rho \le 1$ is physical but is not used in the sign proof.) Require either (i) strict radial stability for the equilibrium barotrope \cite{Chandrasekhar1964a,Chandrasekhar1964b,Harrison1965}, or (ii) positivity of the regular central-pressure mass derivative $m_c(r) > 0$ on $(0, R)$. Condition (ii) also follows by continuation along a positive-slope sequence from a nodeless low-pressure star without crossing $M_c = 0$: for a positive-surface-density family a first surface zero forces $p_c(R) \le 0$, hence $R_c \le 0$ and $M_c \le 0$, while for zero surface density $m_c(R) = M_c > 0$ directly. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item (Unconditional exterior chart positivity) At the surface $r = R$ with compactness $x = M/R \in (0, 4/9)$, set $a(R) := x/(1 - 2x)$ and let $Y_d(R)$ and $Y_g(R) = 2 + 2a(R)$ be the logarithmic slopes of the decaying and growing exterior Schwarzschild quadrupole solutions. Then the corrected interior quadrupole slope $Y(R) = y(R^-) - 4\pi R^3\rho(R^-)/M$ satisfies $Y_d(R) < -1 - \frac{8}{5}a(R) < Y(R) < 2 + 2a(R) = Y_g(R)$. In consequence, Hinderer's matching denominator satisfies $\Delta(x, Y(R)) > 0$ strictly.
+\item (Strict universal sign of pure-GW tidal response) Take the unit positive central point-mass singular variation ($\delta m(0^+) = 1$ at fixed $r$, with the pure singular tide excluded) combined with the regular tangent so that total mass stays fixed ($\delta M = 0$). Then
+\[
+\delta\Lam < 0 \qquad \text{strictly},
+\]
+so the pure-GW tidal normal determinant $\mathcal{W}_\Lam(c)$ never vanishes on the stable branch.
+\item (Nonlinear pure-GW uniqueness) Let $\eps(p)$ lie on a uniformly $C^k$-bounded ($k > 10$) smooth connected positive-slope branch anchored to a known lower EoS through $p = a_{\mathrm{anc}}$. Then either $R(M)$ alone (cf.\ Lindblom~\cite{Lindblom1992}) or pure gravitational-wave $\Lam(M)$ alone uniquely determines $\eps(p)$ up to the central pressure of the most massive star continuously covered by the observations.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Work in radial log-derivative variables (in Sections~\ref{sec:noblind}--\ref{sec:maxwell} only, dot denotes $r\,d/dr$, and perturbations are Eulerian at fixed $r$ until surface matching). Set
+\[
+z = \frac{m}{r}, \quad q = 4\pi r^2 p, \quad E = 4\pi r^2\rho, \quad S = \frac{1}{1-2z}, \quad u = Sz, \quad a = S(z+q), \quad h = \frac{u}{a}, \quad e = SE,
+\]
+\[
+Y = y - \frac{E}{z+q}, \qquad B = Y + 3h.
+\]
+Then $S = 1 + 2u$, $u = ah$, $0 < h \le 1$, and $0 \le e \le 3u = 3ha$ by nonincreasing density. The TOV and corrected Hinderer equations become
+\begin{align*}
+\dot{u} &= S(e - u), \qquad \dot{a} = (1+a)e + A, \qquad A = (2-a)a - (3+a)u, \\
+\dot{h} &= \frac{(1 - h + ah)e}{a} - h(1-h)(3-a), \qquad \dot{Y} = F = f + ek, \\
+f &= -Y^2 - (1 + u + a)Y + 6 + 21u - 9a + 4a^2, \qquad k = \Big(1 - \frac{2}{a}\Big)Y - 7 - \frac{1}{a} - \frac{3u}{a^2}.
+\end{align*}
+
+We first verify the local Buchdahl bound $0 < a < 4$. For lapse $\zeta$ satisfying $\zeta' = a\zeta/r$, the isotropic Einstein equations yield $\frac{d}{dr}(\sqrt{1-2z}\,\zeta'/r) = \frac{\zeta}{\sqrt{1-2z}}(m/r^3)' \le 0$. Integrating from $0$ to $r$ and bounding mean density $\bar\rho(x) \ge \bar\rho(r)$ gives $\zeta(r) > \sqrt{1-2z}\,\zeta'(r)\,r/(1 + \sqrt{1-2z})$, hence $a < 1 + \sqrt{S}$. Since $S = 1 + 2u \le 1 + 2a < 3 + 2\sqrt{S}$, we obtain $(\sqrt{S}-1)^2 < 4$, so $\sqrt{S} < 3$ and $0 < a < 4$ (and $z < 4/9$) everywhere inside the star.
+
+Next, we show that $d = \delta z > 0$ and $H = \delta q + a\,\delta z > 0$ on $(0, R)$. Normalize $\delta m(0^+) = 1$ at fixed $r$ and enforce $\delta M = 0$. The Wronskian $W = m_c \delta p - p_c \delta m$ starts at $-1$ and keeps negative sign by Liouville transport, giving $M_c\delta R < 0$ and thus $\delta R < 0$. To check $m_c(r) > 0$ from strict equilibrium radial stability, write $e^{2\lambda} = S$, $\nu' = a/r$, and $w = \rho + p$. For any homogeneous perturbation set $\xi = -\delta m/(4\pi r^2 w)$ and $X = r^2 e^{-\nu}\xi$ (primes denoting $d/dr$). Differentiating with $\delta m' = 4\pi r^2(d\rho/dp)\delta p$ gives the flux identity
+\[
+P_{\mathrm{rad}} X' = -\frac{e^{\lambda+2\nu} H}{4\pi r^2}, \qquad P_{\mathrm{rad}} = \frac{e^{\lambda+3\nu} w (dp/d\rho)}{r^2}, \qquad Q_{\mathrm{rad}} = \frac{e^{\lambda+3\nu} w P}{r^4}, \qquad P = a(2+2h+a),
+\]
+and linearizing $\dot{q}$ plus $(ad)^{\boldsymbol{\cdot}}$ eliminates $\delta E = \dot{d} + d$ identically:
+\[
+\dot{H} = (2 - 2a - e + u)H - P d.
+\]
+This transforms the $H$-equation into the zero-frequency radial pulsation equation $(P_{\mathrm{rad}} X')' = -Q_{\mathrm{rad}} X$ of Kokkotas and Ruoff \cite[Eqs.~14--17]{Kokkotas2001}, since $P/r^2 = \nu'^2 + 4\nu'/r - 8\pi Sp$. For the regular tangent $X = O(r^3)$, suppose $m_c$ had a first interior zero $r_0 \in (0, R)$. Truncating $X$ at $r_0$ and extending by zero would produce a nonzero finite-energy test function with $\int_0^R (P_{\mathrm{rad}}|X'|^2 - Q_{\mathrm{rad}}|X|^2)\,dr = 0$ by integration by parts, contradicting strict positivity of the radial stability form. Alternatively, continuing along a positive-slope branch from a nodeless low-pressure star without crossing $M_c = 0$ keeps $m_c > 0$. Since $(\delta m/m_c)' = 4\pi r^2(d\rho/dp)W/m_c^2 \le 0$ and $\delta m(R) = -4\pi R^2\rho(R^-)\delta R \ge 0$, it follows that $d > 0$ on $(0, R)$. Because $H(R) = 0$ at fixed $M$ and $Pd > 0$, backward integration of $\dot{H}$ yields $H > 0$ on $(0, R)$.
+
+We now prove the Riccati barriers $2 - \frac{8}{5}a < B$ and $Y < 2 + 2a$. At the upper barrier,
+\[
+(\dot{Y} - 2\dot{a})\big|_{Y=2+2a} = -25(1-h)a - e\!\left(11 + \frac{5+3h}{a}\right) \le 0,
+\]
+while $Y(0) = 2 - 3h < 2$, so $Y < 2 + 2a$. For $B = Y + 3h$,
+\[
+\dot{B} = 6 - B^2 - B + (6B - 6)h + a\big(-B - 9 + (27 - B)h\big) + 4a^2 + e\!\left(B - 7 + \frac{2-2B}{a}\right).
+\]
+Set $b = 8/5$ and evaluate $(\dot{B} + b\dot{a})|_{B=2-ba}$. The $e$-coefficient is $-5 - 2/a + 3b = -1/5 - 2/a < 0$. Substituting $e \le 3ha$ yields the positive lower bound
+\[
+(\dot{B} + b\dot{a})\big|_{B=2-\frac{8}{5}a} \ge a\big(7b - 11 + 10h\big) + (4 - b^2)a^2 = a\!\left(\frac{1}{5} + 10h\right) + \frac{36}{25}a^2 > 0.
+\]
+Expanding $\rho(r) = \rho_c + \rho_2 r^2 + O(r^4)$ ($\rho_2 \le 0$) near $r = 0$ yields
+\[
+B - \Bigl(2 - \frac{8}{5}a\Bigr) = \frac{4\bigl(3\pi p_c^2 + 52\pi p_c \rho_c + 17\pi \rho_c^2 - 3\rho_2\bigr)}{35(3p_c + \rho_c)}\,r^2 + O(r^4) > 0,
+\]
+so $B$ immediately enters $(2 - \frac{8}{5}a, \infty)$. The barrier inequality then keeps $2 - \frac{8}{5}a < B$ for all $r \in (0, R]$ and excludes any Riccati pole before $R$.
+
+Now introduce $l = L_0/a$ with $L_0 = 11/5$ and set $Z := \delta Y - Skd + SlH$. Using $\delta u = S^2 d$, $\delta a = S[(1+a)d + H]$, and $\delta e = S[\dot{d} + (1+2e)d]$, the derivative of $Skd$ cancels $\dot{d}$ identically and gives
+\[
+\dot{Z} = F_Y Z + S\big(C_1 d + C_2 H\big), \qquad C_1 = D_1 - lP.
+\]
+The coefficients take exact rational form (verified symbolically to zero residual directly from the raw TOV--Hinderer ODEs in Section~\ref{sec:symbolic}):
+\begin{align*}
+D_1 &= \frac{2(B-1)^2 + 8}{a} - B^2 + (15 + 4h)B - 10 + 6h - 6h^2 + a(-B + 17h + 23) + 4a^2, \\
+C_2 &= -B + 3h - 9 + 8a + \frac{L_0}{a}(1 + 2B - 3h + ha) + \frac{e}{a^2}\big(2B + 1 + L_0(1-a)\big).
+\end{align*}
+In $B$, $\partial_B^2 C_1 = 2(2/a - 1)$ is nonnegative for $a \le 2$ (where $\partial_B C_1|_{B=2-8a/5} = 4/a + \frac{23}{5} + 4h + \frac{11}{5}a > 0$) and negative for $a > 2$. Hence its minimum on $[2 - \frac{8}{5}a, 2 + 2a + 3h]$ occurs at an endpoint:
+\begin{align*}
+C_1\big|_{B=2-\frac{8}{5}a} &= \frac{10}{a} + \frac{26}{5} + \frac{48}{5}h - 6h^2 + \Big(\frac{158}{25} + \frac{53}{5}h\Big)a + \frac{76}{25}a^2 > 0, \\
+C_1\big|_{B=2+2a+3h} &= \frac{10 + 12h + 18h^2}{a} + \frac{98}{5} + \frac{333}{5}h - 3h^2 + \Big(\frac{244}{5} + 10h\Big)a - 2a^2 > 0,
+\end{align*}
+since $\frac{26}{5} + \frac{48}{5}h - 6h^2 \ge \frac{26}{5}$ and $(\frac{244}{5} + 10h - 2a)a > \frac{204}{5}a$ on $0 < a < 4$. For $C_2$, we have $\partial_B C_2 = -1 + \frac{22}{5a} + \frac{2e}{a^2} > \frac{1}{10} > 0$ on $0 < a < 4$. At $B = 2 - \frac{8}{5}a$, $C_2$ is affine in $e \in [0, 3ha]$ and in $h \in [0, 1]$, so its minimum on the $(h, e)$ triangle lies at its three vertices (four corner evaluations on $h \in \{0, 1\}, e \in \{0, 3ha\}$ with the two $h = 0$ corners coinciding). Each corner has the form $c_1 a + c_{-1}/a + c_0$ with discriminant $4c_1 c_{-1} - c_0^2 \in \{\frac{60599}{625}, \frac{2559}{625}, \frac{60599}{625}, \frac{96924}{625}\} > 0$, so $C_2 > 0$ everywhere on the Buchdahl domain. Introduce the integrating factor $I(r) = \exp(\int_r^R F_Y(s)\,ds/s)$, which behaves like a positive constant times $r^5$ as $r \downarrow 0$ because $F_Y \to -5 + O(r^2)$. Since $\delta Y = O(r^{-3})$, $d = O(r^{-1})$, $H = O(r)$, and $k,l = O(r^{-2})$ with no $r^{-5}$ tide, the center boundary term vanishes and we obtain
+\begin{equation}\label{eq:pos-int}
+Z(R) = \int_0^R I(r)\,S(r)\,\big[C_1(r)d(r) + C_2(r)H(r)\big]\frac{dr}{r} > 0.
+\end{equation}
+
+Finally, we pass to the exterior vacuum and establish $\Delta > 0$ and $\delta\Lam < 0$. At $r = R$, we have $q = 0$, $H = 0$, and $d(R) = -E(R^-)\delta R/R$. Because $\Lam$ is an exterior vacuum invariant at fixed $M$, evolving along the Schwarzschild vacuum trajectory from $R + \delta R$ back to $R$ leaves $\Lam$ fixed and turns the total surface variation into the fixed-$x$ shift $\delta Y_{\mathrm{ext}}(R) = \delta Y + (F_{\mathrm{in}} - f_{\mathrm{vac}})\delta R/R = \delta Y + e(R^-)k\,\delta R/R = \delta Y - Skd = Z(R) > 0$. In the exterior ($h = 1, e = 0, a = M/(r-2M)$), the growing quadrupole solution $G(r) = r^2(1-2M/r)$ has slope $Y_g = 2 + 2a$, while the decaying solution $D(r) = G(r)\int_r^\infty [s^2(1-2M/s)G(s)^2]^{-1}ds$ has slope $Y_d \to -3$ at infinity. The lower barrier $Y + 1 + \frac{8}{5}a$ has strictly positive outward derivative at contact in vacuum ($h=1$), so $Y_d(r) < -1 - \frac{8}{5}a(r)$ everywhere and $Y(R)$ lies strictly inside $(Y_d(R), Y_g(R))$. Write Hinderer's \cite[erratum Eq.~23]{Hinderer2008} deformability at compactness $x = M/R$ as $\Lam = \frac{16}{15}(1-2x)^2 N/\Delta$, where $N = 2 - 2x - (1-2x)Y$ and
+\begin{align*}
+\Delta &= 2x\big(6 - 3Y + 3x(5Y-8)\big) + 4x^3\big(13 - 11Y + x(3Y-2) + 2x^2(1+Y)\big) \\
+       &\quad + 3(1-2x)^2 N \log(1-2x).
+\end{align*}
+Here $\Delta$ is affine in $Y$, vanishes at $Y = Y_d(R)$, and equals $+16x^5 > 0$ at $Y = Y_g(R)$, so $\Delta > 0$ unconditionally. Differentiating at fixed $x$ gives
+\[
+\left.\frac{\partial \Lam}{\partial Y}\right|_x = -\frac{256}{15}\frac{x^5(1-2x)^3}{\Delta^2} < 0.
+\]
+Combining this with $Z(R) > 0$ proves $\delta\Lam < 0$ strictly. As a weak-field check, for self-bound $\eps(p) = \rho_s + \kappa p$ ($\kappa > 1$) as $c \downarrow 0$, per unit fractional central point mass we have $\delta\log R \to -1/3$ and $\delta Y \to 3$; Newtonian $k_2 = (2-Y)/[2(3+Y)]$ then gives $\delta\log\Lam \to -25/6$ (cf.\ \cite{Chan2016}). Nonlinear uniqueness on anchored smooth connected branches (Part~3) is proved in Appendix~\ref{app:uniqueness}.
+\end{proof}
+
+\subsection{Extension Across Finite Sharp First-Order Maxwell Interfaces}\label{sec:maxwell}
+
+\begin{corollary}[Hybrid stars with sharp phase transitions]\label{cor:maxwell}
+The strict sign $\delta\Lam < 0$ of Theorem~\ref{thm:noblind} persists for any regular positive-slope relativistic star with a smooth central phase and finitely many internal equilibrium Maxwell phase-transition interfaces at strictly positive, distinct radii $r_i \in (0, R)$ (fixed transition pressures, strictly decreasing density jumps outward $\rho_{\mathrm{in}} > \rho_{\mathrm{out}}$, no surface stress layers, and equilibrium tidal matching, which itself assumes rapid phase conversion across each interface), provided either $m_c > 0$ throughout (including both traces at every interface) or the star is strictly radially stable under rapid phase conversion (including increasing segments of detached third-family hybrid branches, away from central phase onset).
+\end{corollary}
+
+\begin{proof}
+Denote outer minus inner limit across interface $r_i$ by $[\cdot]$. The background quantities $m, p, \zeta, z, q, S, a, h$ and corrected $Y$ are continuous (since $[y] = [E]/(z+q)$ by Damour and Nagar \cite{DamourNagar2009} and Postnikov, Prakash, and Lattimer \cite{Postnikov2010}; see also \cite{Takatsy2020}), so both Riccati barriers and the local Buchdahl bound $a < 4$ pass continuously across every interface. For a homogeneous variation with fractional interface displacement $\tau = \delta r_i / r_i$, matching at the fixed transition pressure yields $\delta q = a(E+q)\tau$ on both sides, $[d] = -[E]\tau$, $[H] = 0$, and $[\delta Y] = -[\dot{Y}]\tau = -Sk[E]\tau = Sk[d]$. Hence $[Z] = [\delta Y - Skd + SlH] = 0$: $Z$ is continuous across every sharp Maxwell interface, leaving no distributional boundary term in the positive integral~\eqref{eq:pos-int} for $Z(R)$.
+
+In $(\delta m, \delta p)$, $(\delta p/w)_{\mathrm{out}} = (\delta p/w)_{\mathrm{in}} = a\tau$ and $\delta m_{\mathrm{out}} = \delta m_{\mathrm{in}} + r_i(E_{\mathrm{in}} - E_{\mathrm{out}})\tau$, giving transfer determinant $w_{\mathrm{out}}/w_{\mathrm{in}} > 0$ so $W/w$ is continuous and stays strictly negative, preserving $\delta R < 0$. If $m_c > 0$ on all traces, $\delta m/m_c$ decreases in each phase and jumps downward with the sign of $\delta m_{\mathrm{out}} m_{c,\mathrm{in}} - \delta m_{\mathrm{in}} m_{c,\mathrm{out}} = r_i(E_{\mathrm{in}} - E_{\mathrm{out}})W_{\mathrm{in}}/(a w_{\mathrm{in}}) < 0$, forcing $d > 0$ everywhere and hence $H > 0$ by continuous backward integration. Finally, under rapid-conversion junction conditions \cite[\S 5.2, Eq.~32]{Pereira2018} (continuity of Lagrangian pressure $\Delta p = p_c + g m_c/(4\pi r^2)$ and of $\xi - \Delta p/p'$), the radial flux $J = P_{\mathrm{rad}} X' = -e^{\lambda+2\nu}\Delta p$ satisfies $[J] = 0$ and $[X] = \alpha_i J$ with $\alpha_i = r_i^2 e^{-\lambda_i-3\nu_i}[1/w]/g_i > 0$. These are the natural transmission conditions for the quadratic form
+\[
+\mathcal{Q}[X] = \sum_{\text{phases}} \int (P_{\mathrm{rad}}|X'|^2 - Q_{\mathrm{rad}}|X|^2)\,dr + \sum_{\text{interfaces}} \frac{|[X]|^2}{\alpha_i}.
+\]
+If the regular tangent $X$ first hit zero inside a phase, truncating there yields $\mathcal{Q} = 0$; if its first sign crossing occurred across interface $r_i$, truncating immediately outside $r_i$ (retaining $X_{\mathrm{in}}$ and setting $X_{\mathrm{out}} = 0$) cancels all earlier interface terms and yields $\mathcal{Q} = X_{\mathrm{in}} J_i + X_{\mathrm{in}}^2/\alpha_i = X_{\mathrm{in}} X_{\mathrm{out}}/\alpha_i \le 0$, contradicting strict rapid-conversion radial stability. Thus $m_c > 0$ everywhere, and phase-by-phase integration gives $Z(R) > 0 \implies \delta\Lam < 0$. (Slow-conversion stability uses a different form domain and is not covered by this truncation.)
+\end{proof}
+
+\section{Smooth-Gap Masquerade, Crust-Surviving Scale Ambiguity, and Multi-Messenger Splitting}\label{sec:gaps}
+
+\subsection{Infinite-Dimensional Smooth-Curve Unobserved-Gap Masquerade}\label{sec:gap}
+
+Astrophysical neutron-star catalogs do not cover all pressures: a wide gap separates the nuclear crust ($M \lesssim 0.2\,M_\odot$) from the lightest observed stars ($M_{\min} \approx 1.0\text{--}1.2\,M_\odot$). Writing the stellar sequence in moving curve coordinates avoids boundary range problems and even crosses ordinary smooth folds ($M_p = 0$) wherever the normal determinant stays nonzero.
+
+\begin{theorem}[Smooth-curve gap realization]\label{thm:gap}
+Let $\mathcal{O} \in \{R, \Lam\}$ on a smooth regular stellar sequence $c \in [a, b]$ with known EoS through $p = a$, strict physical margins $\eps + p > 0$, $1 < \eps' < \infty$, and nonvanishing normal determinant $\mathcal{W}_{\mathcal{O}} \ne 0$ (automatic for $R$, and proved unconditionally on every radially stable positive-slope sequence for $\Lam$ by Theorem~\ref{thm:noblind}; note that at an ordinary smooth fold $M_p = 0$, Theorem~\ref{thm:gap} applies wherever $\mathcal{W}_{\mathcal{O}} \ne 0$, though Theorem~\ref{thm:noblind}'s sign proof is restricted to $M_c > 0$). Assign an independent label $x \in [a, b]$ with unknowns $(P(x), E(x) = \eps(P(x)))$ fixed through $a$ and free at $b$, perturbed in the tame Fr\'echet space of smooth functions flat at $a$. Then the forward curve map $(P, E) \mapsto C(x) = (M(P(x)), \mathcal{O}(P(x)))$ admits a smooth tame local inverse near the reference pair. Consequently, every sufficiently small smooth normal curve bump supported strictly inside any unobserved subinterval of $(a, b)$ is realized by a distinct smooth causal EoS whose observed mass--observable arcs agree identically with the reference curve.
+\end{theorem}
+
+Complete tame-estimate and Hamilton Nash--Moser proof details \cite[Part~III, Theorem~1.1.1]{Hamilton1982} are given in Appendix~\ref{app:tame}.
+
+\subsection{Joint Crust-Surviving Cosmological--Stellar Scale Ambiguity}\label{sec:crust}
+
+\begin{theorem}[Crust-surviving scale ambiguity]\label{thm:crust}
+Let a reference smooth mass--tidal curve lie on a regular, radially stable, strictly increasing-mass branch extending continuously from the known lower crust anchor $p = a_{\mathrm{crust}}$ through the unobserved gap and the compact segment containing all sampled binary component masses (with strict margins as in Sections~\ref{sec:tov-coords}--\ref{sec:noblind} and open physical slack on the varied interval), with a positive gap between the crust reference star and the lightest sampled component mass. Assume sampled cosmological log-redshifts lie in a compact interval bounded away from zero, flat-FLRW comoving distance is smooth with derivative bounded away from zero on $[0, a_{\max}]$, the merger population is permitted to evolve freely, and $\Lam$ is nonconstant on some populated mass interval. Then there exists a one-parameter family ($\delta$ near $0$) of distinct mass scales, distance relations, and nearby causal EoSs sharing the exact same known nuclear crust ($p \le a_{\mathrm{crust}}$) that leave the full joint law of all leading binary summaries $(X, q, t, L)$ identically invariant while changing both dense matter and cosmic expansion.
+\end{theorem}
+
+\begin{proof}
+Pick a smooth cutoff $\chi(x)$ equal to $0$ near the crust anchor and $1$ on a neighborhood of the populated component-mass range, and set
+\[
+M_\delta(x) = e^{-\delta\chi(x)} M(x), \qquad \Lam_\delta(x) = \Lam(x).
+\]
+For small $|\delta|$, Theorems~\ref{thm:noblind} and~\ref{thm:gap} realize $(M_\delta, \Lam_\delta)$ by a nearby smooth causal EoS with the exact same low-pressure crust $p \le a_{\mathrm{crust}}$. By continuity, monotonicity, regularity, and (for strictly stable references) radial stability are preserved, and nonconstancy of $\Lam$ where $\chi = 1$ gives distinct physical graphs for $\delta \ne 0$.
+
+On the cosmological side, pick smooth $\xi(a)$ equal to $0$ near $a = 0$ and $1$ on the populated redshift interval, set $b = a + \delta\xi(a)$, and define $D_\delta(b) = D(a)$. For small $|\delta|$ this is a diffeomorphism keeping $\frac{d}{db}[e^{-b}D_\delta(b)] > 0$, and an additional smooth perturbation below the lowest source can alter $H_0$ as well.
+
+For every sampled binary, both component masses scale by $e^{-\delta}$, $(1+z)$ scales by $e^\delta$, and $(q, \Lam(m_1), \Lam(m_2), D)$ stay unchanged. Keeping $(V, \mu)$ fixed and transporting the unconstrained source rate density leaves the full law of $(X, q, t, L)$ (and any downstream measurement or selection kernel) invariant. At corresponding populated redshifts, the flat-FLRW expansion rate shifts as
+\[
+H_\delta(e^b - 1) = e^{2\delta} H(e^a - 1).
+\]
+Breaking this joint invariance requires zero-redshift coverage (Theorem~\ref{thm:selfcal}), an independent populated mass or redshift anchor, or extra observables / parametric cosmological constraints.
+\end{proof}
+
+\subsection{Exact Multi-Messenger Symmetry Breaking via Order-1 Volterra Diagonal}\label{sec:split}
+
+\begin{theorem}[Multi-messenger splitting]\label{thm:split}
+On a regular positive-slope branch ($M' > 0$), let $\delta R = A_R \eta$ denote the fixed-mass radius variation. Subtracting the pressure-dependent multiple $d(c)\delta R$ (ratio of the $j=3$ normal coefficients) from the fixed-mass tidal variation $\delta\Lam$ cancels the entire order-$3/2$ mode identically, leaving the pure-tidal order-$5/2$ integral
+\[
+B\eta(c) = \int_a^c (c - p)^{3/2} k_5(c, p)\,\eta(p)\,dp, \qquad k_5(c, c) = B_5^\Lam(c)\,b_5(0, c) \ne 0
+\]
+(with no division by $M'(c)$, because $B_5^M = 0$, so the normal projection contributes $M' B_5^\Lam$ and fixed-mass division cancels $M'$ identically), where $b_5(0, c) = -5/(2C_0) \ne 0$. Writing $k_R^{\mathrm{fixed}} := k_R^{\mathrm{normal}}/M'$ for the fixed-mass radius kernel of Section~\ref{sec:tov-coords}, on flat data $A_R^{-1} = (m + V)\partial^2 I^{1/2}$ with $m(x) = [\Gamma(3/2)k_R^{\mathrm{fixed}}(x,x)]^{-1} \ne 0$ and smooth Volterra kernel $V$. Composing $B(m+V)$, integrating twice by parts in $y$, and composing with $I^{1/2}$ yields an ordinary order-$1$ Volterra integral operator with strictly nonzero diagonal:
+\[
+(B A_R^{-1})\,\psi(x) = \int_a^x K_{\mathrm{split}}(x, y)\,\psi(y)\,dy, \qquad K_{\mathrm{split}}(x, x) = \Gamma(5/2)\,k_5(x, x)\,m(x) \ne 0.
+\]
+Consequently, fix any nonzero nonnegative smooth radius-curve bump shape $\psi_0$ supported sufficiently close to the upper edge of the unobserved gap below the lowest observed mass $M_{\min}$. For every sufficiently small positive amplitude $\tau > 0$ (depending on $\psi_0$), Theorem~\ref{thm:gap} realizes the perturbed curve nonlinearly with exact $R(M)$ agreement everywhere on $[M_{\min}, M_{\max}]$, and produces a strictly nonzero tidal split $\Delta\Lam(M_{\min}) \ne 0$. Symmetrically, interchanging $R$ and $\Lam$ via Theorem~\ref{thm:noblind} produces a strictly nonzero radius split.
+\end{theorem}
+
+\section{Two Sharp Frequentist Minimax Laws}\label{sec:minimax}
+
+We establish matching minimax rates in two cleanly separated statistical experiments; neither rate implies an end-to-end rate for raw detector strain catalogs.
+
+\subsection{Unlabeled Local Tidal-Siren Minimax Rate \texorpdfstring{$\Theta(n^{-1/7})$}{Theta(n\string^(-1/7))} for \texorpdfstring{$H_0$}{H0}}\label{sec:minimax-h0}
+
+\begin{theorem}[Unlabeled local-$H_0$ minimax rate]\label{thm:minimax-h0}
+Consider $n$ independent observations $(R_i, w_i, X_i)$ on an interior rectangle of $w \in \R^2$ with $g$ in a uniformly bounded $C^2$ class, $\theta = H_0/c_{\mathrm{light}}$ in a bounded positive interval, joint design density bounded between $c r^2$ and $C r^2$ on $0 < r < r_0$, bounded conditional variance, and uniform near-origin regression
+\[
+\E[X \mid R = r, w] = g(w) + \theta\,e^{2g(w)} r + O(r^2)
+\]
+(satisfied near $a = 0$ on a single regular local branch with smooth volume density, centered finite-variance $V$, local magnification error $|\sqrt{\mu}-1| \le Ca$, and distant sources excluded from the near-origin $R$-region). Then the minimax expected absolute error for $H_0$ satisfies
+\[
+\inf_{\hat{H}_0}\,\sup\,\E|\hat{H}_0 - H_0| \asymp n^{-1/7}.
+\]
+\end{theorem}
+
+\begin{proof}
+For the upper bound, restrict to $h < R < 2h$ and tile $w$ into $O(h^{-2})$ cells of side $\asymp h$. Inside each cell, regress $X$ on $(1, (w-w_{\mathrm{center}})/h, R/h)$. The approximation error is $O(h^2)$, hence $O(h)$ on the $R$-slope, and empirical Gram matrices scaled by $nh^5$ stay uniformly well conditioned outside probability $O(h^{-2} e^{-c n h^5})$ (use a bounded fallback on failure).
+
+Averaging fitted $R$-slopes across cells estimates $\theta\,\mathrm{avg}(e^{2g_{\mathrm{center}}})$ with bias $O(h)$ and variance $O((nh^5)^{-1})$. Estimating the denominator from clipped intercepts before exponentiation incurs mean absolute error $O(h^2 + (nh^5)^{-1/2})$ while staying bounded away from zero. Dividing, clipping $\hat{\theta}$ to its known range, and setting $h = n^{-1/7}$ yields risk $O(n^{-1/7})$.
+
+For the lower bound, fix a smooth decreasing $\Lam(m)$, put $s = R e^{2g(w)}$ with $\mu = 1$, choose smooth increasing $a(s)$ with $a(0) = 0$ and $D(a(s)) = e^{2a(s)}s$, and hold the $(R, w)$ design fixed via the merger density. Perturb $a(s) \mapsto a(s) + h^2\psi(s/h)$ with $\psi \in C_c^\infty[0, 1)$, $\psi(0) = 0$, and $\psi'(0) \ne 0$, which shifts $\theta$ by $\Theta(h)$. For a fixed centered Gaussian $V$, the conditional shifts have squared Hellinger distance $O(h^4)$ on an event of probability $O(h^3)$, giving $n$-sample squared Hellinger distance $O(nh^7)$. Setting $h = c_0 n^{-1/7}$ proves the matching $\Omega(n^{-1/7})$ lower bound.
+\end{proof}
+
+\subsection{Calibrated Connected-Branch Stellar Minimax Rates}\label{sec:minimax-eos}
+
+\begin{theorem}[Stellar EoS and sound-speed minimax rates]\label{thm:minimax-eos}
+Consider $N$ independent calibrated observations $(M_i, Y_i)$ with $M_i$ drawn from a density bounded above and below on a common compact mass interval starting at the anchor mass $M(a)$, and $Y_i = \mathcal{O}(M_i) + \sigma Z_i$ ($\mathcal{O} \in \{R, \Lam\}$, $Z_i \stackrel{\mathrm{iid}}{\sim} \mathcal{N}(0, 1)$, $\sigma > 0$). On a sufficiently small $C^5$ neighborhood (or compact closed class preserving strict margins) inside a uniformly $C^s$-bounded smooth EoS class ($s \ge 12$ integer, fixed on a collar through $a$, with room for local $C^s$ bumps and uniform coverage through $c_1 > c_0$) on a regular radially stable connected branch ($M' > 0$, where $\mathcal{W}_{\mathcal{O}} \ne 0$ holds unconditionally by Theorem~\ref{thm:noblind}), the pointwise expected absolute minimax errors at an interior pressure $c_0$ satisfy
+\[
+\inf_{\hat{\eps}}\,\sup\,\E|\hat{\eps}(c_0) - \eps(c_0)| \asymp N^{-s/(2s+4)}, \qquad \inf_{\hat{\eps}'}\,\sup\,\E|\hat{\eps}'(c_0) - \eps'(c_0)| \asymp N^{-(s-1)/(2s+4)},
+\]
+with the same rate $\Theta(N^{-(s-1)/(2s+4)})$ for the nuclear speed of sound $c_s^2(c_0) = 1/\eps'(c_0)$.
+\end{theorem}
+
+The complete lower-bound (two-moment cancellation) and upper-bound (pilot $C^2$ fit plus one-step adjoint $I_{\mathrm{right}}^{1/2} q''$ smoothing with nearest-neighbor and inverse-density design weights) proof is given in Appendix~\ref{app:minimax}, extending linear Abel deconvolution minimax rates \cite{Cavalier2008,DellaValle2024,Goldenshluger1999} to the nonlinear TOV--Hinderer operator.
+
+\begin{remark}[Phase-transition boundary]
+In a linear model with a \emph{known} baseline, a density jump $\Delta\eps$ creates a $(M - M_{\mathrm{pt}})_+^{3/2}$ singularity of $L^2$ norm $\propto \Delta\eps\,(M_{\max} - M_{\mathrm{pt}})^2$. Against an \emph{unknown} smooth background on a bounded slope class, however, smoothing a step of height $h$ over width $h$ alters the integral output by only $O(h^2)$ in sup norm; choosing $N^{-1/2} \ll h \ll N^{-1/4}$ defeats any uniform parametric $N^{-1/2}$ threshold guarantee.
+\end{remark}
+
+\section{Exact Symbolic Certification, Numerical Stellar Illustrations, and Synthetic Catalog Audits}\label{sec:numerics}
+
+None of the proofs in Sections~\ref{sec:selfcal}--\ref{sec:minimax} or Appendices~\ref{app:tame}--\ref{app:single-det} relies on numerical approximation. Below we check the core general-relativistic identities by exact rational algebra and test the theorems numerically on smooth analytical causal barotropes and synthetic third-generation catalogs, all archived in a deterministic companion verification suite.
+
+\subsection{Exact Symbolic Rational Certification of Theorem~\ref{thm:noblind} and Corollary~\ref{cor:maxwell}}\label{sec:symbolic}
+
+Directly from the raw physical TOV and Hinderer ODEs, exact rational algebra checks nine identities to zero residual. First, it verifies the reduction to the derivative-free system $(\dot{u}, \dot{a}, \dot{h}, \dot{Y} = f + ek)$ with cancellation of $d\rho/dp$, the linearized Eulerian equations $(\delta u, \delta a, \delta e, \dot{H})$ with cancellation of $\dot{d}$, and the Riccati barrier residuals at $Y = 2 + 2a$ and $B = 2 - \frac{8}{5}a$, confirming $(\dot{B} + \frac{8}{5}\dot{a})|_{B=2-\frac{8}{5}a} \ge a(\frac{1}{5} + 10h) + \frac{36}{25}a^2 > 0$.
+
+Second, symbolic algebra checks the positive response identity $\dot{Z} = F_Y Z + S(C_1 d + C_2 H)$ and the closed-form polynomials $D_1$, $C_1 = D_1 - \frac{11}{5a}P$, and $C_2$.
+
+On the local Buchdahl domain $0 < a < 4$, $0 < h \le 1$, $0 \le e \le 3ha$, it verifies the $C_1$ lower-barrier margin $\ge 26/5$, upper-barrier slope $\ge 204/5$, and the $C_2$ four-corner AM--GM discriminants $4c_1 c_{-1} - c_0^2 \in \{60599/625,\allowbreak 2559/625,\allowbreak 60599/625,\allowbreak 96924/625\} > 0$ (minima $+0.1585$ to $+2.5575$ over all $a > 0$).
+
+In the exterior matching, both $y_R$ and $\log(1 - 2x)$ cancel from the numerator of $\partial k_2 / \partial y_R$ (after stripping the positive prefactor and before dividing by $\Delta^2$), leaving $-16 x^5(1 - 2x) < 0$ for $0 < x < 1/2$. At the vacuum barrier $Y_g = 2 + 2x/(1-2x)$ we get $\Delta(Y_g) = 16 x^5 > 0$, while in general $\partial\Lam/\partial Y|_x = -\frac{256}{15}x^5(1-2x)^3/\Delta^2 < 0$.
+
+Symbolic substitution also confirms that the linearized $H$-equation matches the Kokkotas--Ruoff \cite{Kokkotas2001} Sturm--Liouville equation $(P_{\mathrm{rad}} X')' = -Q_{\mathrm{rad}} X$, along with the sharp Maxwell interface relations $[H] = 0$, $[\delta Y] = Sk[d]$, $[Z] = 0$, and the truncation identity $X_{\mathrm{in}} J + X_{\mathrm{in}}^2/\alpha = X_{\mathrm{in}} X_{\mathrm{out}}/\alpha$.
+
+\subsection{High-Precision Stellar Suite on Smooth Analytical Causal Barotropes}\label{sec:stellar-suite}
+
+We test Theorems~\ref{thm:noblind} and~\ref{thm:split} on four smooth, globally causal analytical barotropes: \texttt{Soft-1}, \texttt{Mid-1}, \texttt{Mid-2}, and \texttt{Stiff-1}. For observational scale, recall GW170817 ($\tLam = 300^{+420}_{-230}$ low-spin 90\% highest posterior density (HPD) and inferred component radii $R_1 = R_2 = 11.9 \pm 1.4\,\text{km}$ under $M_{\max} > 1.97\,M_\odot$ \cite{Abbott2018,Abbott2019}), NICER PSR~J0437$-$4715 ($M = 1.418 \pm 0.037\,M_\odot$, $R = 11.36^{+0.95}_{-0.63}\,\text{km}$ \cite{Choudhury2024}), NICER PSR~J0740$+$6620 ($M = 2.073 \pm 0.069\,M_\odot$, $R = 12.49^{+1.28}_{-0.88}\,\text{km}$ \cite{Salmi2024}), and Rutherford et~al.~\cite{Rutherford2024}.
+
+Our four models are smooth analytical barotropes rather than tabulated nuclear EoS tables, and we do not fit them to GW170817 or NICER likelihoods. Models \texttt{Soft-1} through \texttt{Mid-2} lie in typical compact-star ranges ($R_{1.4} \in [11.95, 12.71]\,\text{km}$, $\Lam_{1.4} \in [452, 689]$). Model \texttt{Stiff-1} ($R_{1.4} = 14.42\,\text{km}$, $\Lam_{1.4} = 1429$) probes a deliberately stiff regime.
+
+Table~\ref{tab:eos} reports $w_R := \mathcal{W}_R / (4\pi U_0^{3/2} M')$ and $w_\Lam := \mathcal{W}_\Lam / (4\pi U_0^{3/2} M')$, the fixed-mass unit-central-point-mass responses minimized over the sampled stable stars.
+
+Each numerical run stops at $p_{\mathrm{surf}} = 10^{-10} p_c$. This cutoff lowers $\Lam$ by about $0.2\text{--}0.3\%$ relative to $p \to 0$, and both the double-precision and 50-digit integrations use this exact convention.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Model EoS} & $M_{\max}\,(M_\odot)$ & $R_{1.4}\,(\text{km})$ & $\Lam_{1.4}$ & $\max c_s^2$ & $\Delta\Lam/\Lam$ (Rad./Pres.) & $w_R < 0$ & $w_\Lam < 0$ & $\min |w_\Lam|$ \\
+\midrule
+\texttt{Soft-1} & 2.086 & 11.950 & 452.2 & 0.7307 & $5.84 \times 10^{-10}$ & True & True & $1.15 \times 10^2$ \\
+\texttt{Mid-1} & 2.122 & 12.711 & 634.7 & 0.6747 & $5.41 \times 10^{-10}$ & True & True & $1.41 \times 10^2$ \\
+\texttt{Mid-2} & 2.229 & 12.704 & 689.2 & 0.7350 & $5.29 \times 10^{-10}$ & True & True & $1.06 \times 10^2$ \\
+\texttt{Stiff-1} & 2.425 & 14.422 & 1429.4 & 0.7175 & $3.75 \times 10^{-10}$ & True & True & $1.14 \times 10^2$ \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{High-precision stellar verification suite across four smooth analytical causal barotropes (with \texttt{Stiff-1} as a stiff-regime stress test), confirming radial-vs.-pressure coordinate agreement and universal negative sign of $w_R$ and $w_\Lam$ on all sampled stable stars.}
+\label{tab:eos}
+\end{table}
+
+Four high-precision checks on \texttt{Soft-1} test the numerical accuracy directly. At $p_c = 1.60 \times 10^{-4}\,\text{km}^{-2}$ ($M = 1.702271\,M_\odot$, $R = 11.812664\,\text{km}$, $\Lam = 107.268937$ at the $10^{-10} p_c$ surface cutoff, converging toward $107.525$ as $p_{\mathrm{surf}} \to 0$), independent 50-digit pressure-coordinate integration matches double-precision integration at the same cutoff to relative differences $8.37 \times 10^{-12}$ ($M$), $1.22 \times 10^{-9}$ ($R$), and $3.09 \times 10^{-10}$ ($\Lam$).
+
+On a $1.7962\,M_\odot$ star ($R = 11.7091\,\text{km}$, compactness $x = M/R = 0.2265$), we obtain $\max a = 0.4384 < 4$. Both Riccati barriers stay strictly positive: $\min(B - (2 - \frac{8}{5}a)) \ge +1.76 \times 10^{-7} > 0$ away from the center (where $B \to 2$), and $\min((2+2a) - Y) = +1.79168 > 0$. For that star, $w_\Lam = -283.602$ and $\partial\Lam/\partial Y = -42.565$, giving implied surface shift $Z(R) = w_\Lam / (\partial\Lam/\partial Y) = +6.6628 > 0$.
+
+At anchor $p_0 = 1.60 \times 10^{-4}\,\text{km}^{-2}$ ($M = 1.702271\,M_\odot$), localized pressure bumps of relative width $h/p_0 \in \{5\times 10^{-2}, 2\times 10^{-2}, 10^{-2}, 5\times 10^{-3}, 2\times 10^{-3}\}$ yield observed-to-predicted leading Abel-$3/2$ ratios converging monotonically to $0.996813$ ($R$) and $0.992176$ ($\Lam$) at $h/p_0 = 2\times 10^{-3}$ (Figure~\ref{fig:quant}(b)).
+
+For the linear self-bound EoS $\eps(p) = \rho_s + \kappa p$ with corrected surface $Y(R)$ and arbitrary-precision Hinderer $k_2$, lowering $p_c$ from $3\times 10^{-5}$ to $10^{-6}\,\text{km}^{-2}$ drives the per-unit-fractional-mass responses to $\delta\log R/(\delta m/M) = -0.334801$ (limit $-1/3 = -0.333333$) and $\delta\log\Lam/(\delta m/M) = -4.184354$ (limit $-25/6 = -4.166667$).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=ax1,
+  width=0.84\textwidth,
+  height=4.8cm,
+  xlabel={Redshift $z$},
+  ylabel={$D_L(z)$ (Gpc)},
+  xmin=0.15, xmax=2.35,
+  ymin=0, ymax=20.5,
+  xtick={0.3,0.5,0.8,1.2,1.6,1.9,2.2},
+  ytick={0,5,10,15,20},
+  grid=major,
+  grid style={gray!22},
+  axis lines*=left,
+  tick align=outside,
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries},
+  title={(a) Fourier-deconvolved $D_L(z)$ across the turnover $z_{\mathrm{turn}} \simeq 1.605$},
+  legend style={at={(0.03,0.96)},anchor=north west,font=\scriptsize,draw=gray!50,fill=white,fill opacity=0.94,inner sep=2pt},
+  after end axis/.code={
+    \draw[line width=0.65pt,black] (axis cs:0.15,0) rectangle (axis cs:2.35,20.5);
+  }
+]
+\addplot[navyInk,line width=1.2pt,smooth] coordinates {
+  (0.3,1.5527) (0.5,2.8329) (0.8,5.0178) (1.2,8.2795) (1.6,11.8136) (1.9,14.5931) (2.2,17.4589)
+};
+\addlegendentry{True flat $\Lambda$CDM $D_L(z)$}
+\addplot[obsRed,only marks,mark=o,mark size=2.5pt,line width=1.0pt] coordinates {
+  (0.3,1.6107) (0.5,2.8897) (0.8,5.0741) (1.2,8.3446) (1.6,11.8832) (1.9,14.6736) (2.2,17.5418)
+};
+\addlegendentry{Deconvolved $\hat{D}_L$ ($6\times 10^5$)}
+\draw[dashed,openGray,line width=0.85pt] (axis cs:1.60542,0) -- (axis cs:1.60542,20.5);
+\node[anchor=west,font=\scriptsize,text=openGray!90!black,align=left,fill=white,fill opacity=0.88,text opacity=1,inner sep=1.5pt] at (axis cs:1.64,4.4) {$D_A$ turnover\\$z_{\mathrm{turn}}\simeq 1.605$};
+\node[anchor=west,font=\scriptsize,fill=white,fill opacity=0.88,text opacity=1,inner sep=2.2pt,draw=navyInk!35,align=left] at (axis cs:0.22,9.8) {$0.47\%\text{--}2.01\%$ relative error\\across $z\in[0.5,2.2]$};
+\end{axis}
+
+\begin{axis}[
+  name=ax2,
+  at={(ax1.south)},
+  anchor=north,
+  yshift=-2.15cm,
+  width=0.84\textwidth,
+  height=4.8cm,
+  xmode=log,
+  xlabel={Relative pressure bump width $h/p_0$},
+  ylabel={Observed / asymptotic},
+  xmin=0.0015, xmax=0.065,
+  ymin=0.82, ymax=1.08,
+  xtick={0.002,0.005,0.01,0.02,0.05},
+  xticklabels={$2\times 10^{-3}$,$5\times 10^{-3}$,$10^{-2}$,$2\times 10^{-2}$,$5\times 10^{-2}$},
+  ytick={0.85,0.90,0.95,1.00,1.05},
+  yticklabels={0.85,0.90,0.95,1.00,1.05},
+  grid=major,
+  grid style={gray!22},
+  axis lines*=left,
+  tick align=outside,
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries},
+  title={(b) Volterra--Abel order-$3/2$ ($R, \Lam$) and pure-tidal $\alpha_5$ convergence},
+  legend style={at={(0.5,-0.46)},anchor=north,legend columns=1,font=\scriptsize,draw=gray!50,fill=white,fill opacity=0.96,inner sep=2.5pt,cells={anchor=west}},
+  after end axis/.code={
+    \draw[line width=0.65pt,black] (axis cs:0.0015,0.82) rectangle (axis cs:0.065,1.08);
+  }
+]
+\draw[dashed,openGray,line width=0.85pt] (axis cs:0.0015,1.0) -- (axis cs:0.065,1.0);
+\addplot[navyInk,line width=1.15pt,mark=square*,mark size=2.1pt] coordinates {
+  (0.05,0.9392) (0.02,0.9744) (0.01,0.9868) (0.005,0.9930) (0.002,0.9968)
+};
+\addlegendentry{Radius Abel-$3/2$ ratio ($0.9968$ at $h/p_0 = 2\times 10^{-3}$)}
+\addplot[tealInk,line width=1.15pt,mark=triangle*,mark size=2.4pt] coordinates {
+  (0.05,0.8477) (0.02,0.9360) (0.01,0.9689) (0.005,0.9859) (0.002,0.9922)
+};
+\addlegendentry{Tidal $\Lam$ Abel-$3/2$ ratio ($0.9922$ at $h/p_0 = 2\times 10^{-3}$)}
+\addplot[amberInk,line width=1.15pt,mark=diamond*,mark size=2.5pt] coordinates {
+  (0.04,1.0528) (0.02,1.0259) (0.01,1.0128) (0.005,1.0064) (0.002,1.0025)
+};
+\addlegendentry{Pure-tidal $5/2$ mode $\alpha_5$ ($1.0025$ at $h/p_0 = 2\times 10^{-3}$, slope $2.504$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Quantitative illustrations of the cosmological and stellar-structure theorems from the deterministic companion verification suite. (a) Smoothly tapered Fourier deconvolution of $D_L(z)$ across the angular-diameter turnover $z_{\mathrm{turn}} \simeq 1.605$ from a $600{,}000$-event synthetic BNS catalog with unknown two-component Doppler velocity mixture and mean-one lensing (Section~\ref{sec:cal-audit}). (b) Monotonic convergence to unity of the fixed-mass Volterra--Abel order-$3/2$ ratios ($R$ and $\Lam$) and fundamental-basis pure-tidal order-$5/2$ coefficient $\alpha_5$ on \texttt{Soft-1} at $M = 1.702\,M_\odot$ (Sections~\ref{sec:stellar-suite}--\ref{sec:witnesses}).}
+\label{fig:quant}
+\end{figure}
+
+\subsection{Deterministic Piecewise-Smooth Finite-Basis Witnesses and Pure-Tidal Order-\texorpdfstring{$5/2$}{5/2} Isolation}\label{sec:witnesses}
+
+The smooth, continuum-causal existence of unobserved-gap masquerades and crust-surviving twins is established analytically by Theorems~\ref{thm:gap}--\ref{thm:split} and Appendix~\ref{app:tame}. To illustrate these constructions numerically, the companion suite evaluates fixed finite-basis piecewise-smooth perturbations on \texttt{Soft-1} ($M_{\max} = 2.0857\,M_\odot$, $R_{1.4} = 11.950\,\text{km}$, $\Lam_{1.4} = 452.18$). Each witness is $C^2$ strictly on its tested physical pressure interval below its upper cutoff $p_{\mathrm{top}}$, which encloses all evaluated stellar central pressures. These are fixed piecewise-smooth numerical witnesses checked on a $2{,}000$-point pressure grid rather than smooth continuum-causal solutions.
+
+For the crust-surviving scale shift of Theorem~\ref{thm:crust} at $\delta = 0.005$, we freeze the low-density crust ($\Delta\eps \equiv 0$ for $p \le 1.597 \times 10^{-5}\,\text{km}^{-2}$) via a $C^2$ quintic transition and a polynomial core correction below $p_{\mathrm{top}}$. Across all $2{,}000$ sampled pressures through $0.999999\,p_{\mathrm{top}}$ (above the highest modeled central pressure $0.98\,p_{\mathrm{top}}$), $c_s^2 \in [0.1101, 0.9429]$.
+
+The witness matches the rescaled curve $\Lam_{\mathrm{new}}(M) = \Lam_0(e^{0.005}M)$ to maximum relative residual $7.603 \times 10^{-3}$ (roughly $21\%$ of the $\approx 3.7\%$ shift from $\delta = 0.005$). On a $100$-binary synthetic GW catalog, it matches detector-frame masses to $3.12 \times 10^{-16}$ and tracks binary $\tLam$ within $4.776 \times 10^{-3}$ (roughly $13\%$ of that shift, showing finite-basis approximation accuracy rather than the exact continuum invariance of Theorem~\ref{thm:crust}). An independent radius anchor at fixed mass separates the two models immediately ($\max |\Delta R| = 0.0666\,\text{km}$, with $R_{\mathrm{new}}(1.4) = 11.908$ vs.\ $11.950\,\text{km}$).
+
+Second, to illustrate the low-mass-gap $R(M)$ masquerade and multi-messenger splitting (Theorems~\ref{thm:gap} and~\ref{thm:split}), we pair a compact polynomial gap perturbation ($3.100\%$ in the gap) with a compensating core correction ($0.0016\%$ maximum relative shift on the observed branch) strictly below $p_{\mathrm{top}}$. Across all $2{,}000$ sampled pressures, $c_s^2 \in [0.1029, 0.7243]$. The perturbed star matches $R(M)$ across $[1.25, 1.95]\,M_\odot$ to $\max |\Delta R| = 3.163 \times 10^{-4}\,\text{km}$ ($32\,\text{cm}$) while producing a deterministic nonzero tidal split $\max |\Delta\Lam| = 1.833$ ($0.195\%$ relative).
+
+Third, to verify Theorem~\ref{thm:split} directly, we project out the $j = 2, 3$ modes in the pressure-coordinate fundamental basis across $h/p_0 \in \{4\times 10^{-2}, 2\times 10^{-2}, 10^{-2}, 5\times 10^{-3}, 2\times 10^{-3}\}$. The pure-tidal coefficient ratios converge as $\alpha_5 / (\mathrm{pred}\cdot h^{5/2}) = 1.0528 \to 1.0259 \to 1.0128 \to 1.0064 \to 1.0025$ (Figure~\ref{fig:quant}(b)), with log-log slopes $2.537 \to 2.518 \to 2.509 \to 2.504$ approaching the theoretical limit $2.50000$.
+
+\subsection{Tidal-Siren Self-Calibration, Conditioning, and Flux-Cutoff Witnesses}\label{sec:cal-audit}
+
+We next test the cosmological theorems in a flat $\Lambda$CDM background ($H_0 = 70.0\,\text{km}\,\text{s}^{-1}\,\text{Mpc}^{-1}$, $\Omega_m = 0.30$, continuous angular-diameter turnover $z_{\mathrm{turn}} \simeq 1.60542$, grid-sampled maximum $z = 1.608$, $D_{A,\max} = 1747.6\,\text{Mpc}$). Across $1{,}000$ relativistic boosts up to $|v/c| \le 0.30$, the invariant $R = L e^{-2X}$ matches $e^{-2u}J(a)/\sqrt{\mu}$ to maximum relative error $7.27 \times 10^{-16}$.
+
+Both synthetic catalogs draw source velocities from a centered $70/30$ two-Gaussian mixture. In the near-zero pool ($40{,}000$ local and $160{,}000$ far events, so $80\%$ are far, with Pareto $p=2$ tails up to $\mu_{\max} = 140.9$), cutting at $R < 10.0$ keeps $553$ events with zero far-redshift contaminants.
+
+That cut yields $\hat{g} = 0.354156$ compared with $g_{\mathrm{true}} = 0.350657$, or $\hat{m}_1 = 1.4250\,M_\odot$ against $1.4200\,M_\odot$.
+
+In a separate $600{,}000$-event deconvolution catalog with the same velocity mixture and mean-one lognormal lensing, smooth frequency tapering ($s_{\max} = 150$, Tikhonov regularization) recovers $D_L(z)$ across $z_{\mathrm{turn}}$ (grid maximum $1.608$; continuous turnover $1.60542$). Relative error is $3.73\%$ at the retained low-$z$ stress point $z = 0.30$, and $2.005\%, 1.12\%, 0.79\%, 0.59\%, 0.55\%, 0.47\%$ at $z \in \{0.50, 0.80, 1.20, 1.60, 1.90, 2.20\}$ (Figure~\ref{fig:quant}(a)).
+
+For binary tidal conditioning (Theorem~\ref{thm:binary}), overlapping triples $(1.40 \pm \Delta m)\,M_\odot$ with $\Delta m \in \{0.20, 0.10, 0.04, 0.01, 0.002\}$ have $3\times 3$ condition numbers $3.434 \to 2.525 \to 2.176 \to 2.040 \to 2.008$ ($\sigma_{\min} \to 0.4980$, exact limit $\kappa = 2$). Disjoint $4$-cycles $\{1.50, 1.75\}\times\{1.15, 1.35\}$, $\{1.45, 1.60\}\times\{1.20, 1.35\}$, and $\{1.42, 1.50\}\times\{1.28, 1.36\}\,M_\odot$ give $\kappa = 1.62\times 10^4$, $3.98\times 10^4$, and $2.12\times 10^5$.
+
+For the flux-cutoff obstruction (Proposition~\ref{prop:obstructions}) at cutoff $b = 1.0$ and observed mean $m = 2.0$ ($D_{\min} = 1/\sqrt{2} = 0.7071$), explicit two-component witnesses realize $D \in \{0.7071, 1.0, 2.0, 5.0, 20.0\}$. Each matches the detected intensity identically and satisfies $\E[\mu] = 1.000000000000000$ to machine precision.
+
+\subsection{Synthetic Minimax Scaling Illustrations}\label{sec:minimax-num}
+
+Using batched Monte Carlo experiments (summarized in Table~\ref{tab:minimax}), we illustrate both minimax scaling regimes in separate synthetic settings. Experiment~B evaluates a pure linear Volterra--Abel order-$3/2$ deconvolution surrogate at $s = 2, 4$ (including noise-free sign checks on $\hat{\eta}$ and $\hat{\eta}'$), which is distinct from the full nonlinear $s \ge 12$ TOV proof of Theorem~\ref{thm:minimax-eos}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{4.35cm}
+  >{\raggedright\arraybackslash}p{2.35cm}
+  >{\raggedright\arraybackslash}p{4.25cm}
+  >{\raggedright\arraybackslash}p{3.35cm}@{}}
+\toprule
+\textbf{Experiment and Configuration} & \textbf{Sample Size} & \textbf{Empirical Accuracy / Slope} & \textbf{Theoretical Benchmark} \\
+\midrule
+\textbf{Exp.\ A1} (Linear local-$H_0$, $24$ trials/size) & $n = 10^4 \to 10^6$ & Mean absolute error (MAE) $11.79\% \to 9.63\% \to 7.84\% \to 6.37\% \to 5.41\%$ (pre-asymptotic slope $-0.1711$) & Asymptotic minimax slope $-1/7 = -0.1429$ \\
+\textbf{Exp.\ A2} (Quadratic local-$H_0$, ideal) & $n = 10^5$ / $10^6$ & Median $|\Delta H_0|/H_0$: $1.19\%$ / $0.57\%$ & Curvature-bias reduced \\
+\textbf{Exp.\ A2} (Quadratic, $5\%$ $D_L$, $5\%$ $\tLam$) & $n = 10^5$ / $10^6$ & Median $|\Delta H_0|/H_0$: $3.17\%$ / $1.60\%$ & 3G synthetic noise illustration \\
+\textbf{Exp.\ A2} (Quadratic, $10\%$ $D_L$, $15\%$ $\tLam$) & $n = 10^6$ & Median $|\Delta H_0|/H_0$: $4.42\%$ & Higher-noise stress test \\
+\textbf{Exp.\ B} (Linear Abel-$3/2$ surrogate, $s=2$, $120$ reps) & $N = 200 \to 10^5$ & $\hat{\eta}$ slope $-0.2361$, $\hat{\eta}'$ slope $-0.1158$ ($\hat{\eta}'$ root-mean-square error, RMSE, $0.616 \to 0.293$) & $-s/(2s+4) = -0.2500$ ($-0.1250$) \\
+\textbf{Exp.\ B} (Linear Abel-$3/2$ surrogate, $s=4$, $120$ reps) & $N = 200 \to 10^5$ & $\hat{\eta}$ slope $-0.3291$, $\hat{\eta}'$ slope $-0.2478$ ($\hat{\eta}'$ RMSE $0.963 \to 0.215$) & $-s/(2s+4) = -0.3333$ ($-0.2500$) \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Synthetic scaling illustrations for local-$H_0$ tidal-siren regression (Exp.\ A1--A2, zero missing trials) and a pure linear Volterra--Abel order-$3/2$ deconvolution surrogate (Exp.\ B).}
+\label{tab:minimax}
+\end{table}
+
+\section{Discussion}\label{sec:discussion}
+
+Real gravitational-wave detectors record noisy strain time series filtered through selection-dependent pipelines. Applying Theorem~\ref{thm:selfcal} to raw data requires quantitative control of inclination--distance degeneracy, waveform systematics, and selection effects. When the velocity distribution is smooth, Fourier deconvolution also loses high-frequency signal rapidly.
+
+Our stellar theorems treat nonrotating isotropic perfect fluids in equilibrium General Relativity. Connected-branch uniqueness reaches only pressures continuously spanned by observed stars from a known lower EoS, not across an unobserved gap above the crust.
+
+Theorems~\ref{thm:minimax-h0} and~\ref{thm:minimax-eos} study separate idealized sampling models. They do not merge directly into a single precision forecast for real observatories.
+
+\needspace{5\baselineskip}
+\subsection{Open Questions}
+
+\begin{openquestion}[Universal tidal sign under slow phase conversion and at central phase onset]
+Corollary~\ref{cor:maxwell} extends the strict tidal sign $\mathcal{W}_\Lam < 0$ across any finite set of sharp internal Maxwell phase transitions under rapid-conversion radial stability (away from central phase onset). Does the positive-integral identity extend to slow-conversion radial stability, whose pulsation test space differs from the rapid-conversion form domain, or across the central-pressure onset where a new dense phase first nucleates at $r = 0$?
+\end{openquestion}
+
+\begin{openquestion}[Global two-messenger injectivity and stability across unobserved pressure gaps]\label{oq:two-messenger}
+Theorem~\ref{thm:split} proves that joint $(R(M), \Lam(M))$ observations strictly split one-sided smooth gap bumps just below $M_{\min}$. Does the coupled multi-messenger gap operator mapping $\eta \in C_c^\infty(p_{\mathrm{crust}}, p_c(M_{\min}))$ to the residual tidal anomaly on $[M_{\min}, M_{\max}]$ have trivial kernel globally, and what is the sharp logarithmic stability rate for reconstructing interior gap structure from multi-messenger data?
+\end{openquestion}
+
+\begin{openquestion}[Minimal smoothness threshold and practical adaptive estimators for stellar inversion]\label{oq:min-smooth}
+Theorem~\ref{thm:minimax-eos} obtains matching minimax rates $\Theta(N^{-s/(2s+4)})$ and $\Theta(N^{-(s-1)/(2s+4)})$ for integer $s \ge 12$ via a two-step theoretical estimator. How low can $s > 3/2$ go while keeping the nonlinear TOV remainder smaller than the linear Abel-$3/2$ rate, and is there a practical adaptive estimator that reaches these rates without knowing $s$?
+\end{openquestion}
+
+\begin{openquestion}[Selection-aware joint cosmology--EoS rates under realistic GW detector networks]
+Theorem~\ref{thm:selfcal} and Proposition~\ref{prop:obstructions} contrast exact self-calibration with complete distance collapse under a hard flux cutoff and unrestricted magnification. What is the sharp minimax rate for joint nonparametric recovery of $(H(z), \Lam(M))$ under realistic third-generation detector signal-to-noise ratio (SNR) thresholds, inclination--distance degeneracy, and physically bounded cosmological lensing laws?
+\end{openquestion}
+
+\appendix
+
+\section{Center Contraction, Smooth Tame Inverse, and Global Graph Uniqueness}\label{app:tame}
+
+\subsection{Regular-Singular Center Contraction and Smooth Tame Dependence}\label{app:center}
+
+In a collar $t \in [0, t_0]$ near $t = 0$, write $Z(t, c) = Z_0(c) + t W(t, c)$ in the derivative-free pressure system~\eqref{eq:dfree-tov}. Then
+\[
+t \dot{W} = (J_0 - I)W + g_0(t, c) + t g_1(t, c, W),
+\]
+where $g_0$ is smooth by a divided difference of $\eps(c-t)$ and $g_1$ is smooth on bounded $W$ sets. All eigenvalues of $B := J_0 - I$ ($-2, -5/2, -7/2$) are strictly negative and fixed, with smooth locally invertible diagonalizers.
+
+Inverting $t\partial_t - B$ via $W(t, c) = \int_0^1 z^{-B-I}[g_0(zt, c) + zt g_1(zt, c, W(zt, c))]\,dz$ gives a sup-norm contraction on a short uniform collar $t \le t_0$. Differentiating this integral equation keeps the small factor $t$ and $z^j \le 1$ on top-order derivatives of $W$, while lower-order products obey interpolation and Young's inequality bounds.
+
+That gives linear growth in $1 + \|\eps\|_{C^{n+1}}$ on bounded low norms (smooth tame dependence; two parameter variations into $C^2$ use at most five input derivatives). Away from $t = 0$, compact-interval ODE dependence preserves smooth tameness.
+
+For the homogeneous columns, $t^{-3/2}(d_3(0) + tW)$ solves $t\dot{W} = (J_0 + \frac{1}{2}I)W + \dots$ with constant negative eigenvalues $(-1/2, -1, -2)$, giving smooth $d_3(t, c)$ by the same integral contraction. The pure-tidal column $d_5$ solves a scalar ODE integrating $(J_{33} + 5/2)/t$, and $d_2$ follows by differentiating the regular solution in $c$ at fixed physical $p$ (dividing only the $u$-variation by $t$).
+
+Evaluating $\eps(c-t)$ on moving pressure intervals $c = P(x)$ via $E(P^{-1}(c-t))$, or rescaling each triangle to an affine pressure coordinate, remains smoothly tame by implicit differentiation whenever $P'$ is bounded below.
+
+\subsection{Inversion of the Scalar Abel Order-\texorpdfstring{$3/2$}{3/2} Normal Operator}\label{app:abel}
+
+Write $A\eta(x) = \int_a^x (x-y)^{1/2} k(x, y)\eta(y)\,dy$ with smooth $k$ and diagonal $k(x, x)$ bounded away from zero. On functions smooth and flat at $a$, let $I^\alpha$ be the Riemann--Liouville fractional integral divided by $\Gamma(\alpha)$, and put $D^{3/2} = \partial^2 I^{1/2}$.
+
+Interchanging integrals in $I^{1/2} A\eta$ gives the kernel $(x-y)J(x, y)$ with
+\[
+J(x, y) = \frac{1}{\sqrt{\pi}} \int_0^1 (1-z)^{-1/2} z^{1/2} k\big(y + z(x-y), y\big)\,dz.
+\]
+Applying $\partial^2$ produces multiplication by $\Gamma(3/2)k(x, x)$ plus a smooth Volterra operator. That operator is invertible on flat functions by the second-kind Neumann resolvent series, which converges with smooth tame estimates via factorial simplex bounds and triangle rescaling to $[0, 1]$, losing a fixed number of derivatives in the $C^n$ grading.
+
+\subsection{Hamilton--Nash--Moser Local Realization of Moving Curves (Theorem~\ref{thm:gap})}\label{app:hnm}
+
+Equip perturbations of $(P(x), E(x))$ and $(M(x), \mathcal{O}(x))$ with the Fr\'echet space of $C^\infty$ functions on $[a, b]$ flat at $a$, a tame direct summand via extension across $a$ and Seeley subtraction. Linearizing $C(x) = (M(P(x)), \mathcal{O}(P(x)))$ gives $\delta C = \delta C_{\mathrm{fixed}\,p}[\eta] + C_p \delta P$, where $\eta(P(x)) = \delta E(x) - (E'/P')\delta P(x)$.
+
+Projecting onto $N_{\mathcal{O}} = (-\mathcal{O}_p, M_p)$ removes $\delta P$ without dividing by $M_p$. Substituting $p = P(y)$ reduces this to the Abel-$3/2$ equation of Appendix~\ref{app:abel}, absorbing the smooth positive factors $P'(y)$ and $[(P(x)-P(y))/(x-y)]^{1/2}$. Inverting for $\eta$, subtracting its response from $\delta C$, and projecting onto $C_p/|C_p|^2$ recovers $\delta P$ and $\delta E$ smoothly and tamely at every nearby input.
+
+By Hamilton \cite[Part~III, Theorem~1.1.1]{Hamilton1982}, every sufficiently small smooth curve perturbation flat at $a$ is uniquely realized in a neighborhood. Tubular-neighborhood geometry ensures that nonzero normal bumps supported strictly inside an unobserved subinterval yield physically distinct EoSs matching the observed arcs identically.
+
+\subsection{Direct Global Graph Uniqueness (Theorem~\ref{thm:noblind}, Part~3)}\label{app:uniqueness}
+
+Let two uniformly $C^k$-bounded ($k > 10$) smooth EoSs agree through $p = a$ and produce the same graph $\ell(M)$ on a positive-slope branch ($M' > 0$, $\mathcal{W}_{\mathcal{O}} \ne 0$). Work first up to the smaller terminal central pressure; monotonicity then forces the upper pressure endpoints to match.
+
+Define $G(\eps)(c) = \mathcal{O}_\eps(c) - \ell(M_\eps(c))$ at the same central pressure $c$. Its Fr\'echet derivative at a solution is the fixed-$M$ Abel-$3/2$ kernel of Appendix~\ref{app:abel}, giving uniform prefix stability $\|\eta\|_\infty \le C\|DG\,\eta\|_{C^2}$. Appendix~\ref{app:center} bounds the Taylor remainder by $C\|\eta\|_{C^5}^2$ (a convenient sufficient tame bound; see Open Question~\ref{oq:min-smooth}). Interpolating on the prefix including the fixed collar below $a$ yields $\|\eta\|_\infty \le C'\|\eta\|_\infty^{2 - 10/k}$ whenever $G(\eps_1) = G(\eps_2)$, ruling out any small positive prefix supremum and proving $\eps_1 \equiv \eps_2$ by continuity from $a$.
+
+\section{Complete Two-Step Adjoint Minimax Proof (Theorem~\ref{thm:minimax-eos})}\label{app:minimax}
+
+\subsection{Matching Lower Bounds via Two-Moment Cancellation}
+
+Take $\eta(p) = \kappa h^s \psi((p-c_0)/h)$, where $\psi \in C_c^\infty(-1, 1)$ has vanishing zeroth and first moments and satisfies $\psi(0) \ne 0$ (for $\eps(c_0)$) or $\psi'(0) \ne 0$ (for $\eps'(c_0)$), for example a second derivative of a compact smooth bump. Below the bump, $A\eta(c) = 0$. On $|c - c_0| \le 2h$, we have $|A\eta(c)| \le C h^{s+3/2}$.
+
+For $d = c - c_0 > 2h$, we have $\partial_p^2 K(c, p) = O(d^{-3/2})$, so subtracting two moments bounds $|A\eta(c)| \le C h^{s+3} d^{-3/2}$. Squaring and integrating over both regions yields $\|A\eta\|_{L^2}^2 = O(h^{2s+4})$; only one vanishing moment would lose a logarithm.
+
+By Appendix~\ref{app:center}, the nonlinear fixed-$M$ remainder has $C^2$ norm $O(h^{2s-10}) = O(h^{s+2})$ for $s \ge 12$, giving $N$-sample Kullback--Leibler divergence $O(N h^{2s+4})$. Choosing $h = c_0 N^{-1/(2s+4)}$ yields the matching $\Omega(N^{-s/(2s+4)})$ and $\Omega(N^{-(s-1)/(2s+4)})$ lower bounds.
+
+\subsection{Pilot \texorpdfstring{$C^2$}{C2} Fit and One-Step Adjoint Upper Bounds}
+
+Split the sample in half. On the first half, degree-$(s-2)$ local polynomial regression over overlapping doubled bins of length $b \asymp (\log N / N)^{1/(2s-1)}$, blended by a smooth partition of unity with one-sided endpoint bins, recovers $f = \mathcal{O}(M)$ in $C^2$ to accuracy $\delta_N = C(\log N / N)^{(s-3)/(2s-1)}$ outside probability $O(N^{-3})$.
+
+Pick a measurable candidate $\eps_*$ from a countable $C^5$-dense list whose graph lies within $\delta_N$ of the infimum $C^2$ discrepancy against the pilot fit. By Appendix~\ref{app:uniqueness} (in a small $C^5$ neighborhood, or by compactness in a closed margin-preserving class via uniqueness), $\|\eps - \eps_*\|_\infty \le C\delta_N$, and interpolation gives $\|\eps - \eps_*\|_{C^5}^2 \le C\delta_N^{2-10/s}$. For $s \ge 12$, $(s-3)(2-10/s)/(2s-1) > s/(2s+4)$.
+
+Conditional on the pilot, write $c$ for central pressure of $\eps_*$ and $\eta = \eps - \eps_*$. Map second-half masses to $c$ via $M_*^{-1}$ and subtract $f_*(M_*(c))$; the conditional mean residual is $A_*\eta(c) + r(c)$ with $\|r\|_{C^2} \le C\delta_N^{2-10/s}$. Let $\rho$ be a smooth compactly supported unit-mass kernel with moments $1, \dots, s-1$ equal to zero, set $\rho_h(p) = h^{-1}\rho((p-c_0)/h)$, and take $l_h = \rho_h$ ($j = 0$) or $-\rho_h'$ ($j = 1$, which integrates $(p-c_0)$ to $1$).
+
+Applying $A_*^{-1} = (m + V)\partial^2 I^{1/2}$ against $l_h$ incurs smoothing bias $O(h^{s-j})$ and remainder cost $O(h^{-j}\delta_N^{2-10/s})$. Put $q = (m+V)^* l_h$. Integrating twice by parts produces the deterministic adjoint weight $w = I_{\mathrm{right}}^{1/2} q''$, with zero upper boundary terms (since $q$ vanishes there) and zero lower terms on the mean input.
+
+Extending $q$ boundedly in $L^2$ and $H^2$ to the left and by zero to the right gives $\|q\|_2 \le C h^{-1/2-j}$ and $\|q\|_{H^2} \le C h^{-5/2-j}$. Because $I_{\mathrm{right}}^{1/2}\partial^2$ has Fourier multiplier magnitude $|\xi|^{3/2}$, interpolation yields $\|w\|_{L^2} \le C h^{-2-j}$.
+
+We add back $\eps_*(c_0)$ (or $\eps_*'(c_0)$) after evaluating the weighted residual integral via inverse-density weighting (when the density is known) or nearest-neighbor cell integration $\sum_i \big(\int_{I_i} w(c)\,dc\big)\Delta_i$ (for an unknown bounded positive density). In the nearest-neighbor scheme we integrate $w$ against the piecewise-constant nearest-neighbor interpolant of the residuals $\Delta_i$.
+
+Because nearest-neighbor spacings have exponential tails, the expected cell width $|I_i|$ is uniformly $O(N^{-1})$. The quadrature bias is therefore $O(N^{-1}\|w\|_1)$ with no need to control $\|w'\|_1$.
+
+Averaged over second-half designs given the pilot, the conditional variance is at most $C\sigma^2 N^{-1}\|w\|_2^2$, giving total risk $O(h^{s-j} + N^{-1/2} h^{-2-j})$. Setting $h = N^{-1/(2s+4)}$ and clipping both pilot and final estimates to the parameter range achieves $\Theta(N^{-s/(2s+4)})$ and $\Theta(N^{-(s-1)/(2s+4)})$.
+
+\section{Proof of Corollary~\ref{cor:single-det}}\label{app:single-det}
+
+\subsection{Mean-Square Antenna Projection and Log-Deconvolution of Lensing}
+
+Consider a right-angle interferometer with isotropic sky location ($\cos\theta \sim \mathrm{Unif}[-1,1]$), uniform polarization, and independent $\cos\iota \sim \mathrm{Unif}[-1,1]$. The projection satisfies $\omega^2 = [(1+\cos^2\iota)/2]^2 F_+^2 + \cos^2\iota\, F_\times^2$ with $\E[F_+^2] = \E[F_\times^2] = 1/5$ \cite[Eqs.~B.2--B.3]{Hutsi2021}, $\E[((1+\cos^2\iota)/2)^2] = 7/15$, and $\E[\cos^2\iota] = 1/3$, giving $C = \E[\omega^2] = (7/15 + 1/3)/5 = 4/25$ (cf.\ \cite{Schutz2011}).
+
+Set $\nu = \mu\omega^2/C$, so that $\sqrt{C} R_{\mathrm{eff}} = e^{-2u} J(a)/\sqrt{\nu}$. Then $\E[\nu \mid a, w] = 1$, $\Prob(\nu > M \mid a, w) \le C(\delta, w)(CM)^{-p}$ (as $\omega^2 \le 1$), and $\Prob(\nu \ge \omega_0^2/(2C) \mid a, w) \ge c_0(w)\Prob(\omega \ge \omega_0) > 0$ near $a = 0$. Theorem~\ref{thm:selfcal} applies directly and recovers $g(w)$, $\Law(V \mid w)$, $D(a) = e^{2U}\sqrt{C/\E[R_{\mathrm{eff}}^{-2} \mid U, w]}$, and $\Law(\mu\omega^2 \mid a, w)$.
+
+Because $2\log\omega \le 0$, the characteristic function $\varphi_{2\log\omega}(s) = \E[e^{is(2\log\omega)}]$ extends boundedly and holomorphically to $\mathrm{Im}(s) < 0$ with continuous boundary values. Vanishing on any open real interval would contradict $\varphi_{2\log\omega}(0) = 1$ by Schwarz reflection and the identity theorem. Hence $\{\varphi_{2\log\omega} \ne 0\}$ is dense in $\R$, and continuity uniquely fixes $\varphi_{\log\mu}(s \mid a, w)$ everywhere.
+
+\subsection{Finite-Frequency Phase Uniqueness and TaylorF2 Corollary}
+
+Let $1, \varphi_1, \dots, \varphi_d$ be real linearly independent analytic functions on an open frequency interval. Consider $h(f) = A b(f)\exp(i[\gamma + \sum_{j=1}^d \theta_j \varphi_j(f)])$ with known $b(f) > 0$, $A > 0$, and unrestricted $\gamma \pmod{2\pi}$.
+
+Fix a reference frequency $f_0$. For almost every $d$-tuple $(f_1, \dots, f_d)$, the matrix $T_{ij} = \varphi_j(f_i) - \varphi_j(f_0)$ is invertible, so relative phases determine $\theta$ up to integer shifts $\Delta\theta = 2\pi T^{-1} k$ ($k \in \Z^d \setminus \{0\}$).
+
+For each nonzero $k$, the nonconstant analytic function $(\varphi(f_{d+1}) - \varphi(f_0))\cdot T^{-1}k$ takes integer values only on a null set. Taking a countable union over $k$ and applying Fubini proves that almost every $(d+2)$-tuple of frequencies recovers $(A, e^{i\gamma}, \theta)$ uniquely, with a measurable inverse between standard Borel spaces.
+
+In the leading-amplitude, nonspinning, quasicircular TaylorF2 model ($b(f) = f^{-7/6}$, amplitude $\propto \mathcal{M}_{\mathrm{det}}^{5/6}/L_{\mathrm{eff}}$, with $v = (\pi M_{\mathrm{det}} f)^{1/3}$ and $\eta = q/(1+q)^2$ \cite{Buonanno2009,Kawaguchi2018}), the inspiral phase is
+\[
+\Psi(f) = 2\pi f t_c + \frac{3}{128\eta}\,v^{-5}\!\left[1 + \Big(\frac{3715}{756} + \frac{55}{9}\eta\Big)v^2 + \dots - \frac{39}{2}t\,v^{10} + \dots\right].
+\]
+Here $2\pi f t_c$ sits inside the analytic basis $\{\varphi_j\}$ (absorbing $t_c$ into $\theta$). The leading post-Newtonian term fixes $\mathcal{M}_{\mathrm{det}} = M_{\mathrm{det}}\eta^{3/5}$, the next coefficient $\propto (\frac{3715}{756} + \frac{55}{9}\eta)\eta^{-2/5}$ decreases strictly on $0 < \eta \le 1/4$ (fixing $\eta$ and ordered detector masses), the tidal term fixes $t$, and the amplitude fixes $L_{\mathrm{eff}}$.
+
+Adding known independent nonsingular Gaussian noise to the real and imaginary sample vector before open-region selection preserves population identifiability by analyticity of Gaussian convolutions and Fourier deconvolution. This is an exact identifiability statement only, with no conditioning claim for detector noise, precession, or eccentricity.
+
+\section*{Acknowledgments}
+
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{Abbott2018}
+B.~P.~Abbott et~al.\ (LIGO Scientific and Virgo Collaborations), \emph{GW170817: Measurements of neutron star radii and equation of state}, Phys.\ Rev.\ Lett.\ \textbf{121} (2018), 161101.
+
+\bibitem{Abbott2019}
+B.~P.~Abbott et~al.\ (LIGO Scientific and Virgo Collaborations), \emph{Properties of the binary neutron star merger GW170817}, Phys.\ Rev.\ X \textbf{9} (2019), 011001.
+
+\bibitem{Abbott2020}
+B.~P.~Abbott et~al.\ (LIGO Scientific and Virgo Collaborations), \emph{GW190425: Observation of a compact binary coalescence with total mass $\sim 3.4\,M_\odot$}, Astrophys.\ J.\ Lett.\ \textbf{892} (2020), L3.
+
+\bibitem{Alford2005}
+M.~Alford, M.~Braby, M.~Paris, and S.~Reddy, \emph{Hybrid stars that masquerade as neutron stars}, Astrophys.\ J.\ \textbf{629} (2005), 969--978.
+
+\bibitem{Buonanno2009}
+A.~Buonanno, B.~Iyer, E.~Ochsner, Y.~Pan, and B.~S.~Sathyaprakash, \emph{Comparison of post-Newtonian templates for compact binary inspiral signals in gravitational-wave detectors}, Phys.\ Rev.\ D \textbf{80} (2009), 084043.
+
+\bibitem{Canevarolo2024}
+S.~Canevarolo and N.~E.~Chisari, \emph{Lensing bias on cosmological parameters from bright standard sirens}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{533} (2024), 36--51.
+
+\bibitem{Cavalier2008}
+L.~Cavalier, \emph{Nonparametric statistical inverse problems}, Inverse Problems \textbf{24} (2008), 034004.
+
+\bibitem{Chan2016}
+T.~K.~Chan, A.~P.~O.~Chan, and P.~T.~Leung, \emph{Universality and stationarity of the I-Love relation for self-bound stars}, Phys.\ Rev.\ D \textbf{93} (2016), 024033.
+
+\bibitem{Chandrasekhar1964a}
+S.~Chandrasekhar, \emph{Dynamical instability of gaseous masses approaching the Schwarzschild limit in general relativity}, Phys.\ Rev.\ Lett.\ \textbf{12} (1964), 114--116; erratum, \emph{ibid.}\ \textbf{12} (1964), 437.
+
+\bibitem{Chandrasekhar1964b}
+S.~Chandrasekhar, \emph{The dynamical instability of gaseous masses approaching the Schwarzschild limit in general relativity}, Astrophys.\ J.\ \textbf{140} (1964), 417--433.
+
+\bibitem{Chatterjee2021}
+D.~Chatterjee, A.~Hegade~K.~R., G.~Holder, D.~E.~Holz, S.~Perkins, K.~Yagi, and N.~Yunes, \emph{Cosmology with Love: Measuring the Hubble constant using neutron star universal relations}, Phys.\ Rev.\ D \textbf{104} (2021), 083528.
+
+\bibitem{Choudhury2024}
+D.~Choudhury et~al., \emph{A NICER view of the nearest and brightest millisecond pulsar: PSR~J0437$-$4715}, Astrophys.\ J.\ Lett.\ \textbf{971} (2024), L20.
+
+\bibitem{Cusin2024}
+G.~Cusin, C.~Pitrou, C.~Bonvin, A.~Barrau, and K.~Martineau, \emph{Boosting gravitational waves: a review of kinematic effects on amplitude, polarization, frequency and energy density}, Class.\ Quantum Grav.\ \textbf{41} (2024), 225006.
+
+\bibitem{DamourNagar2009}
+T.~Damour and A.~Nagar, \emph{Relativistic tidal properties of neutron stars}, Phys.\ Rev.\ D \textbf{80} (2009), 084035.
+
+\bibitem{DellaValle2024}
+C.~Della~Valle and C.~Pouchol, \emph{Solving Abel integral equations by regularisation in Hilbert scales}, J.\ Math.\ Anal.\ Appl.\ \textbf{539} (2024), 128535, arXiv:2107.12062.
+
+\bibitem{Essick2020}
+R.~Essick, P.~Landry, and D.~E.~Holz, \emph{Nonparametric inference of neutron star composition, equation of state, and maximum mass with GW170817}, Phys.\ Rev.\ D \textbf{101} (2020), 063007.
+
+\bibitem{Ezquiaga2022}
+J.~M.~Ezquiaga and D.~E.~Holz, \emph{Spectral sirens: cosmology from the full mass distribution of compact binaries}, Phys.\ Rev.\ Lett.\ \textbf{129} (2022), 061102.
+
+\bibitem{Farr2019}
+W.~M.~Farr, M.~Fishbach, J.~Ye, and D.~E.~Holz, \emph{A future percent-level measurement of the Hubble expansion at redshift $0.8$ with Advanced LIGO}, Astrophys.\ J.\ Lett.\ \textbf{883} (2019), L42.
+
+\bibitem{Finch2025}
+E.~Finch, I.~Legred, K.~Chatziioannou, R.~Essick, S.~Han, and P.~Landry, \emph{Unified nonparametric equation-of-state inference from the neutron-star crust to perturbative-QCD densities}, Phys.\ Rev.\ D \textbf{112} (2025), 103023.
+
+\bibitem{Ghosh2022}
+T.~Ghosh, B.~Biswas, and S.~Bose, \emph{Simultaneous inference of neutron star equation of state and the Hubble constant with a population of merging neutron stars}, Phys.\ Rev.\ D \textbf{106} (2022), 123529.
+
+\bibitem{Ghosh2025}
+T.~Ghosh, B.~Biswas, S.~Bose, and S.~J.~Kapadia, \emph{Joint inference of population, cosmology, and neutron star equation of state from gravitational waves of dark binary neutron stars}, Astrophys.\ J.\ Suppl.\ Ser.\ \textbf{281} (2025), 11.
+
+\bibitem{Goldenshluger1999}
+A.~Goldenshluger, \emph{On pointwise adaptive nonparametric deconvolution}, Bernoulli \textbf{5} (1999), 907--925.
+
+\bibitem{Hamilton1982}
+R.~S.~Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{7} (1982), 65--222.
+
+\bibitem{Harrison1965}
+B.~K.~Harrison, K.~S.~Thorne, M.~Wakano, and J.~A.~Wheeler, \emph{Gravitation Theory and Gravitational Collapse}, University of Chicago Press, Chicago, 1965.
+
+\bibitem{Hinderer2008}
+T.~Hinderer, \emph{Tidal Love numbers of neutron stars}, Astrophys.\ J.\ \textbf{677} (2008), 1216--1220; erratum, \emph{ibid.}\ \textbf{697} (2009), 964.
+
+\bibitem{Hinderer2010}
+T.~Hinderer, B.~D.~Lackey, R.~N.~Lang, and J.~S.~Read, \emph{Tidal deformability of neutron stars with realistic equations of state and their gravitational wave signatures in binary inspiral}, Phys.\ Rev.\ D \textbf{81} (2010), 123016.
+
+\bibitem{Hirata2010}
+C.~M.~Hirata, D.~E.~Holz, and C.~Cutler, \emph{Reducing the weak lensing noise for the gravitational wave Hubble diagram using the non-Gaussianity of the magnification distribution}, Phys.\ Rev.\ D \textbf{81} (2010), 124046.
+
+\bibitem{HolzHughes2005}
+D.~E.~Holz and S.~A.~Hughes, \emph{Using gravitational-wave standard sirens}, Astrophys.\ J.\ \textbf{629} (2005), 15--22.
+
+\bibitem{Hu2026}
+Z.~Hu, Y.~Gao, and L.~Shao, \emph{Linear analysis of I--C--Love universal relations for neutron stars}, Phys.\ Rev.\ D \textbf{113} (2026), 044056.
+
+\bibitem{Hutsi2021}
+G.~H\"utsi, M.~Raidal, V.~Vaskonen, and H.~Veerm\"ae, \emph{Two populations of LIGO--Virgo black holes}, J.\ Cosmol.\ Astropart.\ Phys.\ \textbf{03} (2021), 068.
+
+\bibitem{Kawaguchi2018}
+K.~Kawaguchi, K.~Kiuchi, K.~Kyutoku, Y.~Sekiguchi, M.~Shibata, and K.~Taniguchi, \emph{Frequency-domain gravitational waveform models for inspiraling binary neutron stars}, Phys.\ Rev.\ D \textbf{97} (2018), 044044.
+
+\bibitem{Koehn2026}
+H.~Koehn, T.~Wouters, G.~Sadeh, P.~T.~H.~Pang, M.~Bulla, et~al., \emph{Binary neutron stars in the next-generation era: multimessenger detection prospects and constraints on the equation of state, mass distribution, and cosmology}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{553} (2026), arXiv:2607.28438, doi:10.1093/mnras/stag1948.
+
+\bibitem{Kokkotas2001}
+K.~D.~Kokkotas and J.~Ruoff, \emph{Radial oscillations of relativistic stars}, Astron.\ Astrophys.\ \textbf{366} (2001), 565--572.
+
+\bibitem{Landry2019}
+P.~Landry and R.~Essick, \emph{Nonparametric inference of the neutron star equation of state from gravitational wave observations}, Phys.\ Rev.\ D \textbf{99} (2019), 084049.
+
+\bibitem{Lindblom1992}
+L.~Lindblom, \emph{Determining the nuclear equation of state from neutron-star masses and radii}, Astrophys.\ J.\ \textbf{398} (1992), 569--573.
+
+\bibitem{Lindblom2018}
+L.~Lindblom, \emph{Inverse structure problem for neutron-star binaries}, Phys.\ Rev.\ D \textbf{98} (2018), 043012.
+
+\bibitem{LindblomIndik2014}
+L.~Lindblom and N.~M.~Indik, \emph{Spectral approach to the relativistic inverse stellar structure problem.~II}, Phys.\ Rev.\ D \textbf{89} (2014), 064003.
+
+\bibitem{Lindblom2025}
+L.~Lindblom, S.~M.~Lewis, and F.~Weber, \emph{Representing equations of state with strong first-order phase transitions}, Phys.\ Rev.\ D \textbf{111} (2025), 123035.
+
+\bibitem{Magnall2025}
+S.~J.~Magnall, S.~R.~Goode, N.~Sarin, and P.~D.~Lasky, \emph{Directly inferring cosmology and the neutron-star equation of state from gravitational-wave mergers}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{543} (2025), no.~4, 3673--3683.
+
+\bibitem{Messenger2012}
+C.~Messenger and J.~Read, \emph{Measuring a cosmological distance--redshift relationship using only gravitational wave observations of binary neutron star coalescences}, Phys.\ Rev.\ Lett.\ \textbf{108} (2012), 091101.
+
+\bibitem{Parmar2026}
+V.~Parmar, \emph{What constrains the neutron-star crust? Present data, future measurements, and EOS doppelg\"angers}, preprint (2026), arXiv:2611.17920.
+
+\bibitem{Pereira2018}
+J.~P.~Pereira, C.~V.~Flores, and G.~Lugones, \emph{Phase transition effects on the dynamical stability of hybrid neutron stars}, Astrophys.\ J.\ \textbf{860} (2018), 12.
+
+\bibitem{Postnikov2010}
+S.~Postnikov, M.~Prakash, and J.~M.~Lattimer, \emph{Tidal Love numbers of neutron and self-bound quark stars}, Phys.\ Rev.\ D \textbf{82} (2010), 024016.
+
+\bibitem{Raithel2023}
+C.~A.~Raithel and E.~R.~Most, \emph{Tidal deformability doppelg\"anger: Implications of a low-density phase transition in the neutron star equation of state}, Phys.\ Rev.\ D \textbf{108} (2023), 023010.
+
+\bibitem{Rutherford2024}
+N.~Rutherford et~al., \emph{Constraining the dense matter equation of state with new NICER mass--radius measurements and new chiral effective field theory inputs}, Astrophys.\ J.\ Lett.\ \textbf{971} (2024), L19.
+
+\bibitem{Salmi2024}
+T.~Salmi et~al., \emph{The radius of the high-mass pulsar PSR~J0740$+$6620 with 3.6~yr of NICER data}, Astrophys.\ J.\ \textbf{974} (2024), 294.
+
+\bibitem{Schutz1986}
+B.~F.~Schutz, \emph{Determining the Hubble constant from gravitational wave observations}, Nature \textbf{323} (1986), 310--311.
+
+\bibitem{Schutz2011}
+B.~F.~Schutz, \emph{Networks of gravitational wave detectors and three figures of merit}, Class.\ Quantum Grav.\ \textbf{28} (2011), 125023.
+
+\bibitem{Takatsy2020}
+J.~Tak\'atsy and P.~Kov\'acs, \emph{Comment on ``Tidal Love numbers of neutron and self-bound quark stars''}, Phys.\ Rev.\ D \textbf{102} (2020), 028501.
+
+\end{thebibliography}
+
+\end{document}
