@@ -1,0 +1,17 @@
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import TidalSirenTOV
+public import RegistrySolution
+
+#print axioms TidalSirenTOVTarget.tidal_siren_tov_core_theorems
+#print axioms TidalSirenTOV.thm_4_1_buchdahl_local_bound
+#print axioms TidalSirenTOV.thm_4_1_tov_hinderer_derivative_free_and_center_spectrum
+#print axioms TidalSirenTOV.thm_4_1_riccati_barriers_and_center_taylor
+#print axioms TidalSirenTOV.thm_4_1_positive_response_polynomials_and_positivity
+#print axioms TidalSirenTOV.thm_4_1_cor_4_2_hinderer_derivative_and_maxwell_interfaces
+#print axioms TidalSirenTOV.thm_2_1_cor_2_2_doppler_invariance_and_single_detector
+#print axioms TidalSirenTOV.thm_3_1_triangle_and_four_cycle_conditioning
+#print axioms TidalSirenTOV.prop_3_2_thm_5_2_obstructions_and_scale_ambiguity
+#print axioms TidalSirenTOV.thm_5_3_multi_messenger_volterra_splitting
+#print axioms TidalSirenTOV.thm_6_1_thm_6_2_minimax_rates_and_pilot_threshold

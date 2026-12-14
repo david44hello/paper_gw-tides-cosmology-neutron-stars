@@ -1,20 +1,17 @@
-# Gravitational-Wave Tides Self-Calibrate Cosmic Expansion and Decode Neutron-Star Cores
+# General-relativistic TOV–Hinderer tidal sign theorem, bipartite self-calibration, binary tidal conditioning, flat-FLRW Hubble shift, and Abel–Volterra minimax threshold
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** v1.04 (First version: December 14, 2026; This version: December 14, 2026)  
-**Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25189426  
+The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the unconditional `TidalSirenTOV` proof modules. Lean proves five unconditional pure-Mathlib mathematical pillars of [*Gravitational-Wave Tides Self-Calibrate Cosmic Expansion and Decode Neutron-Star Cores*](https://doi.org/10.5281/zenodo.25189426): the general-relativistic TOV–Hinderer sign and positive-response theorem across the entire Buchdahl domain together with Hinderer exterior monotonicity (Theorem 4.1), bipartite incidence-graph shift uniqueness, single-detector isotropic antenna projection, and TaylorF2 monotonicity (Theorem 2.1(c), Corollary 2.3, Appendix C), triangle versus four-cycle binary tidal conditioning with exact `264/2197` cubic log-ratio vanishing slope (Theorem 3.1), the flat-FLRW crust-surviving Hubble shift `H_δ = e^{2δ} H` (Theorem 5.2), and the exact Abel order-`3/2` improper Beta/Gamma kernel integral together with the sharp integer pilot-remainder dominance threshold at `s ≥ 12` versus `s = 11` (Theorems 5.3, 6.2, Appendix B).
 
-## Overview
+| Pillar | Verified result |
+|---|---|
+| GR TOV–Hinderer sign & positive response (Thm 4.1) | Proves the local Buchdahl interior bound (`1 < √S < 3`, `0 < a < 4`, `z < 4/9`), upper and lower Riccati barriers (`Y = 2 + 2a` and `B = 2 - (8/5)a`), the exact positive-response identity `Ż - F_Y Z = S (C₁ d + C₂ H)` with `C₁ > 0` and `C₂ > 0` across the full Buchdahl domain, and Hinderer exterior matching positivity `Δ(x, Y) > 0` with strict monotonicity `∂Λ/∂Y = -(256/15) x⁵ (1 - 2x)³ / Δ² < 0`. |
+| Bipartite self-calibration & single-detector projection (Thm 2.1(c), Cor. 2.3, App. C) | Proves connected-component shift uniqueness touching `a = 0` on arbitrary bipartite incidence graphs, evaluates exact isotropic right-angle antenna integrals `7/15` and `1/3` (`C = 4/25`), and proves strict monotonicity of TaylorF2 `η(q)` on `(0, 1]` and strict antitonicity of the 1PN phase coefficient on `(0, 1/4]`. |
+| Triangle vs. four-cycle binary conditioning (Thm 3.1) | Proves strict negativity of the `3 × 3` triangle determinant with equal-mass Gram spectrum `(1, 1/4, 1/4)` (`κ = 2`), strict concavity of `log(B(eˢ)/A(eˢ))` on `(-∞, 0)` with exact cubic slope `264/2197` at `s = 0`, and strict positivity of the `4 × 4` four-cycle determinant. |
+| Flat-FLRW crust-surviving Hubble shift (Thm 5.2) | Proves the exact comoving-distance derivative transformation yielding the flat-FLRW Hubble rescaling `H_δ = e^{2δ} H` at shifted redshifts under the homogeneous GR scale symmetry. |
+| Abel order-`3/2` kernel & sharp pilot threshold (Thms 5.3, 6.2, App. B) | Evaluates the exact Abel order-`3/2` improper Beta/Gamma integral `(1/√π) ∫₀¹ (1 - z)^{-1/2} z^{1/2} dz = √π / 2 = Γ(3/2)` and proves the sharp integer pilot-remainder dominance threshold for all `s ≥ 12` with strict failure at `s = 11`. |
 
-Gravitational waves from binary neutron stars encode cosmic expansion $H(z)$ and dense matter $p(\varepsilon)$, yet source masses mix with redshift, Doppler boosts, lensing, detector orientation, and nuclear physics. Under $z \to 0$ coverage, $L e^{-2\log m_{1,\mathrm{det}}}$ cancels Doppler boosts and recovers masses, velocity laws, heavy-tailed lensing ($p > 3/2$), and luminosity distance across the angular-diameter turnover, even from one interferometer without inclinations ($C = 4/25$). In binary tidal inversion, overlapping triples stay well conditioned ($\kappa \to 2$) while disjoint four-cycles degenerate cubically. In general relativity, the fixed-mass tidal response to a positive central point-mass perturbation obeys $\delta\Lambda < 0$ ($\Delta > 0$) unconditionally across smooth and rapid-conversion Maxwell-interface stars, yielding nonlinear pure-GW uniqueness on anchored smooth branches. Unobserved gaps allow smooth masquerades and fixed-crust shifts $H \mapsto e^{2\delta}H$ at shifted redshifts (broken by $z \to 0$ coverage or a mass/radius anchor), while $(R, \Lambda)$ data split one-sided near-edge bumps. We prove minimax rates $\Theta(n^{-1/7})$ for $H_0$ and $\Theta(N^{-s/(2s+4)})$, $\Theta(N^{-(s-1)/(2s+4)})$ for $\varepsilon, c_s^2$.
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-## Files
+The sole comparison covers `TidalSirenTOVTarget.tidal_siren_tov_core_theorems` (Theorems 2.1(c), 3.1, 4.1, 5.2, 5.3, 6.2, Corollary 2.3, and Appendices B–C of the [public `v1.04` preprint commit `7d1f80ef`](https://github.com/david44hello/paper_gw-tides-cosmology-neutron-stars/tree/7d1f80ef25b21faa39853fa0f49325adb9a01478); sole parent `main` `7d1f80ef25b21faa39853fa0f49325adb9a01478`). Nonlinear global TOV ODE existence/regularity, stochastic empirical-process concentration for empirical deconvolvers, and numerical neutron-star EoS benchmarks remain outside it. The [claim map](lean/CLAIM_MAP.tsv) indexes the compared theorem together with its 10 unconditional component declarations in `TidalSirenTOV`.
 
-- `paper_S028_v1.04_604c3814.pdf` — Typeset manuscript (`24` pages).
-- `paper_S028_v1.04.tex` — Standalone LaTeX source (`amsart`, compiles cleanly with `pdflatex`).
-- `tidal-siren-tov-replay-v4.tar.gz` — Deterministic offline symbolic and numerical verification archive.
-- `SHA256SUMS.txt` — Cryptographic checksums for the released files.
-
-## Rights
-
-All rights reserved by the author. No license is granted to redistribute or modify the manuscript, source, or verification archive without permission.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

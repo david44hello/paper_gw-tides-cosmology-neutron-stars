@@ -1,0 +1,173 @@
+version: v0.4
+project:
+  name: General-relativistic TOV-Hinderer tidal sign theorem, bipartite self-calibration, binary tidal conditioning, flat-FLRW Hubble shift, and Abel-Volterra minimax threshold
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the unconditional TidalSirenTOV proof modules (Defs.Core,
+    Proofs.TOVHindererSign, and Proofs.SelfCalBinaryMinimax). Lean proves five
+    unconditional pure-Mathlib mathematical pillars of Gravitational-Wave Tides
+    Self-Calibrate Cosmic Expansion and Decode Neutron-Star Cores: (1) local
+    Buchdahl interior bound (1 < sqrt S < 3, 0 < a < 4, z < 4/9), upper and
+    lower Riccati barriers (Y = 2 + 2a and B = 2 - (8/5)a), exact
+    positive-response variation identity Z_dot - F_Y Z = S (C_1 d + C_2 H) with
+    strict positivity C_1 > 0 and C_2 > 0 across the entire Buchdahl domain,
+    and Hinderer exterior matching positivity Delta(x, Y) > 0 with strict
+    monotonicity dLambda/dY = -(256/15) x^5 (1 - 2x)^3 / Delta^2 < 0
+    (Theorem 4.1); (2) bipartite incidence-graph connected-component shift
+    uniqueness touching a = 0, exact isotropic single-detector antenna
+    projection integrals 7/15 and 1/3 (C = 4/25), and strict monotonicity of
+    TaylorF2 eta(q) on (0, 1] and 1PN phase coefficient on (0, 1/4]
+    (Theorem 2.1(c), Corollary 2.3, Appendix C); (3) strict negativity of the
+    3 x 3 triangle determinant with equal-mass Gram spectrum (1, 1/4, 1/4),
+    strict concavity of log(B(e^s)/A(e^s)) on (-infinity, 0) with exact cubic
+    vanishing slope 264/2197 at s = 0, and strict positivity of the 4 x 4
+    four-cycle determinant (Theorem 3.1); (4) exact flat-FLRW crust-surviving
+    Hubble rescaling H_delta = e^{2 delta} H at shifted redshifts
+    (Theorem 5.2); and (5) exact Abel order-3/2 improper Beta/Gamma integral
+    (1/sqrt pi) int_0^1 (1-z)^{-1/2} z^{1/2} dz = sqrt pi / 2 = Gamma(3/2) and
+    the sharp integer pilot-remainder dominance threshold s >= 12 versus strict
+    failure at s = 11 (Theorems 5.3, 6.2, Appendix B). Nonlinear global TOV ODE
+    existence/regularity, stochastic empirical-process concentration for
+    empirical deconvolvers, and numerical neutron-star EoS benchmarks remain
+    outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [gr-qc, astro-ph.HE, astro-ph.CO, math.ST]
+  msc2020: [83C57, 83F05, 85A15, 62G05, 62C20, 45D05]
+sources:
+- title: "Gravitational-Wave Tides Self-Calibrate Cosmic Expansion and Decode Neutron-Star Cores"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25189426
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25189426
+  relationship: formalizes
+  note: >-
+    Public v1.04 preprint (main commit 7d1f80ef25b21faa39853fa0f49325adb9a01478),
+    Theorems 2.1(c), 3.1, 4.1, 5.2, 5.3, 6.2, Corollary 2.3, and
+    Appendices B-C.
+- title: "Tidal Love Numbers of Neutron Stars"
+  authors: [Tanja Hinderer]
+  id: 10.1086/533487
+  type: paper
+  location: https://doi.org/10.1086/533487
+  relationship: background
+  note: Foundational relativistic perturbation equation and exterior Love number matching for neutron stars.
+- title: "Determining the Hubble constant from gravitational wave observations"
+  authors: [Bernard F. Schutz]
+  id: 10.1038/323310a0
+  type: paper
+  location: https://doi.org/10.1038/323310a0
+  relationship: background
+  note: Standard-siren measurement of the Hubble constant from compact binary inspirals.
+- title: "Measuring a Cosmological Distance-Redshift Relationship Using Only Gravitational Wave Observations of Binary Neutron Star Coalescences"
+  authors: [C. Messenger, J. Read]
+  id: 10.1103/PhysRevLett.108.091101
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.108.091101
+  relationship: background
+  note: Tidal-siren redshift determination from binary neutron star gravitational-wave observations.
+- title: "Relativistic tidal properties of neutron stars"
+  authors: [Thibault Damour, Alessandro Nagar]
+  id: 10.1103/PhysRevD.80.084035
+  type: paper
+  location: https://doi.org/10.1103/PhysRevD.80.084035
+  relationship: background
+  note: Relativistic Love numbers and interior-exterior matching for compact stars.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: General-relativistic TOV-Hinderer tidal sign theorem, bipartite self-calibration, binary tidal conditioning, and Abel-Volterra minimax threshold
+  abstract: >-
+    Lean proves five unconditional pure-Mathlib mathematical pillars of
+    Gravitational-Wave Tides Self-Calibrate Cosmic Expansion and Decode
+    Neutron-Star Cores: the Buchdahl bound, Riccati barriers, positive-response
+    variation identity with strict C_1 > 0 and C_2 > 0 across the full Buchdahl
+    domain, and Hinderer exterior monotonicity dLambda/dY < 0; bipartite
+    incidence-graph shift uniqueness, isotropic single-detector antenna
+    integrals, and TaylorF2 monotonicity; triangle versus four-cycle binary
+    tidal determinants and strict log-ratio concavity with cubic slope
+    264/2197; the flat-FLRW Hubble shift H_delta = e^{2 delta} H; and the exact
+    Abel order-3/2 Beta/Gamma integral together with the sharp s >= 12 versus
+    s = 11 pilot-remainder dominance threshold, using zero custom definitions
+    and zero custom axioms.
+status:
+  completeness: partial
+  scope: >-
+    TidalSirenTOVTarget.tidal_siren_tov_core_theorems alone is compared. Zero
+    custom definitions, zero custom interface structures, and zero custom
+    axioms appear in RegistryChallenge, which imports only Mathlib and contains
+    one intentional comparison placeholder. RegistrySolution imports Mathlib
+    together with the unconditional TidalSirenTOV library (Defs.Core,
+    Proofs.TOVHindererSign, and Proofs.SelfCalBinaryMinimax), with zero open
+    proofs and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone TidalSirenTOVTarget formalization and its unconditional
+      TidalSirenTOV proof modules. Separate Google Gemini sessions
+      independently reviewed the statement, scope, and package and verified the
+      proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The formalization establishes five unconditional pure-Mathlib mathematical
+    pillars of Theorems 2.1(c), 3.1, 4.1, 5.2, 5.3, 6.2, Corollary 2.3, and
+    Appendices B-C verbatim with zero custom definitions. Nonlinear global TOV
+    ODE existence/regularity, stochastic empirical-process concentration for
+    empirical deconvolvers, and numerical neutron-star EoS benchmarks remain
+    outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent sessions checked all five pillars of
+    TidalSirenTOVTarget.tidal_siren_tov_core_theorems and verified exact scope
+    and printed numbering against public v1.04.
+alignment:
+  namespace: TidalSirenTOVTarget
+  statements:
+  - source: >-
+      (1) Local Buchdahl bound, upper/lower Riccati barriers, positive-response
+      variation identity with strict positivity C_1 > 0 and C_2 > 0 across the
+      full Buchdahl domain, and Hinderer exterior matching Delta > 0 with
+      dLambda/dY < 0 (Theorem 4.1). (2) Bipartite incidence-graph shift
+      uniqueness touching a = 0, exact isotropic antenna integrals 7/15 and
+      1/3, and TaylorF2 monotonicity (Theorem 2.1(c), Corollary 2.3,
+      Appendix C). (3) Triangle 3 x 3 determinant < 0, equal-mass Gram spectrum
+      (1, 1/4, 1/4), log-ratio strict concavity with cubic slope 264/2197, and
+      four-cycle 4 x 4 determinant > 0 (Theorem 3.1). (4) Flat-FLRW
+      crust-surviving Hubble shift H_delta = e^{2 delta} H (Theorem 5.2).
+      (5) Exact Abel order-3/2 improper Beta/Gamma integral sqrt pi / 2 =
+      Gamma(3/2) and sharp integer pilot-remainder dominance threshold s >= 12
+      versus failure at s = 11 (Theorems 5.3, 6.2, Appendix B).
+    lean: TidalSirenTOVTarget.tidal_siren_tov_core_theorems
+    module: RegistryChallenge
+    status: proved
